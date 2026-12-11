@@ -1,1225 +1,677 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Apna Wallpaper - Mobile Wallpapers</title>
-  <meta name="description" content="Discover thoughtfully selected backgrounds that bring a touch of beauty and personality to your screen.">
-  <meta name="google-site-verification" content="e2RrqWDlKxHOPt0hT0SbW2dvhjsUgITfsuQwy6ZZhjY" />
-  <link rel="canonical" href="https://apna-wallpapers-a3pf.vercel.app/" />
-  <meta name="robots" content="index, follow" />
-  <meta property="og:title" content="Apna Wallpaper - Mobile Wallpapers">
-  <meta property="og:description" content="Discover thoughtfully selected backgrounds that bring a touch of beauty and personality to your screen.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://apna-wallpapers-a3pf.vercel.app/" />
-  <meta property="og:image" content="https://apna-wallpapers-a3pf.vercel.app/apna-wallpaper-logo-512.png" />
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/png" href="/apna-wallpaper-logo-512.png" />
-  <link rel="apple-touch-icon" href="/apna-wallpaper-logo-512.png" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8156133961234793" crossorigin="anonymous"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    :root {
-      --bg: #0B0B0B;
-      --card: #141414;
-      --border: #222222;
-      --gold: #C9A227;
-      --gold-hover: #b8921e;
-      --cream: #F3EBD8;
-      --gray: #A0A0A0;
-      --dim: #666666;
-      --radius: 10px;
-      --header-h: 64px;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-      overflow-x: hidden;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--cream);
-      font-family: 'DM Sans', sans-serif;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    h1, h2, h3, .serif {
-      font-family: 'Playfair Display', serif;
-    }
-
-    button, input, select {
-      font-family: inherit;
-    }
-
-    button {
-      cursor: pointer;
-    }
-
-    /* HEADER */
-    .header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: var(--header-h);
-      z-index: 100;
-      background: #0B0B0B;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .header-inner {
-      max-width: 1100px;
-      height: 100%;
-      margin: 0 auto;
-      padding: 0 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: relative;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--gold);
-    }
-
-    .brand-name {
-      font-family: 'Playfair Display', serif;
-      font-size: 19px;
-      font-weight: 700;
-      letter-spacing: -0.2px;
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .btn-gold-outline {
-      background: transparent;
-      color: var(--gold);
-      border: 1px solid var(--gold);
-      padding: 8px 16px;
-      border-radius: var(--radius);
-      font-weight: 600;
-      font-size: 13px;
-      text-decoration: none;
-      transition: all 0.2s ease;
-    }
-
-    .btn-gold-outline:hover {
-      background: rgba(201, 162, 39, 0.12);
-    }
-
-    .btn-gold-filled {
-      background: var(--gold);
-      color: #0B0B0B;
-      border: 1px solid var(--gold);
-      padding: 12px 24px;
-      border-radius: var(--radius);
-      font-weight: 600;
-      font-size: 14px;
-      text-decoration: none;
-      transition: background-color 0.2s ease, transform 0.1s ease;
-    }
-
-    .btn-gold-filled:hover {
-      background: var(--gold-hover);
-      border-color: var(--gold-hover);
-    }
-
-    .menu-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      width: 38px;
-      height: 38px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      padding: 0;
-      transition: border-color 0.2s;
-    }
-
-    .menu-btn:hover {
-      border-color: var(--gold);
-    }
-
-    .menu-btn span {
-      display: block;
-      width: 18px;
-      height: 1.5px;
-      background-color: var(--cream);
-      border-radius: 2px;
-    }
-
-    .dropdown-menu {
-      position: absolute;
-      top: calc(var(--header-h) + 4px);
-      right: 20px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      width: 180px;
-      display: none;
-      flex-direction: column;
-      padding: 6px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
-      z-index: 120;
-    }
-
-    .dropdown-menu.show {
-      display: flex;
-    }
-
-    .dropdown-item {
-      color: var(--cream);
-      text-decoration: none;
-      padding: 10px 14px;
-      font-size: 14px;
-      font-weight: 500;
-      border-radius: 6px;
-      transition: background-color 0.2s, color 0.2s;
-    }
-
-    .dropdown-item:hover {
-      background: rgba(201, 162, 39, 0.12);
-      color: var(--gold);
-    }
-
-    /* HERO SECTION */
-    .hero {
-      padding: calc(var(--header-h) + 56px) 20px 64px;
-      text-align: center;
-      background: radial-gradient(circle at 50% 45%, rgba(201, 162, 39, 0.14) 0%, rgba(11, 11, 11, 0) 65%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .hero-eyebrow {
-      color: var(--gold);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 2.2px;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-
-    .hero-title {
-      font-size: clamp(34px, 6vw, 56px);
-      line-height: 1.12;
-      color: var(--cream);
-      font-weight: 700;
-      max-width: 560px;
-      margin-bottom: 20px;
-    }
-
-    .hero-subtitle {
-      color: var(--gray);
-      font-size: 15px;
-      line-height: 1.6;
-      max-width: 480px;
-      margin-bottom: 32px;
-    }
-
-    .hero-actions {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .hero-actions .btn-gold-outline {
-      padding: 12px 24px;
-      font-size: 14px;
-    }
-
-    /* CATEGORY BAR */
-    .category-bar-wrap {
-      width: 100%;
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 20px 12px;
-    }
-
-    .category-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-      padding: 4px 0;
-    }
-
-    .category-bar::-webkit-scrollbar {
-      display: none;
-    }
-
-    @media (min-width: 900px) {
-      .category-bar {
-        justify-content: center;
-        overflow-x: visible;
-      }
-    }
-
-    .cat-pill {
-      flex-shrink: 0;
-      background: var(--card);
-      color: var(--cream);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 8px 18px;
-      font-size: 13px;
-      font-weight: 500;
-      white-space: nowrap;
-      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .cat-pill:hover {
-      border-color: var(--gold);
-    }
-
-    .cat-pill.active {
-      background: var(--gold);
-      color: #0B0B0B;
-      border-color: var(--gold);
-      font-weight: 600;
-    }
-
-    /* MAIN CONTENT */
-    .main-content {
-      width: 100%;
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 20px 64px;
-      flex: 1;
-    }
-
-    .status-message {
-      text-align: center;
-      color: var(--gray);
-      font-size: 15px;
-      padding: 48px 20px;
-    }
-
-    .status-message.error {
-      color: #ff6b6b;
-    }
-
-    /* CATEGORY SECTIONS */
-    .category-section {
-      padding-top: 32px;
-      margin-bottom: 24px;
-    }
-
-    .category-heading {
-      font-size: 26px;
-      font-weight: 700;
-      color: var(--cream);
-      margin-bottom: 10px;
-    }
-
-    .category-underline {
-      width: 42px;
-      height: 2px;
-      background: var(--gold);
-      margin-bottom: 22px;
-      border-radius: 2px;
-    }
-
-    .wallpaper-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    @media (min-width: 640px) {
-      .wallpaper-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 18px;
-      }
-    }
-
-    @media (min-width: 960px) {
-      .wallpaper-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 20px;
-      }
-    }
-
-    .wallpaper-card {
-      position: relative;
-      aspect-ratio: 9 / 16;
-      border-radius: var(--radius);
-      background: var(--card);
-      border: 1px solid var(--border);
-      overflow: hidden;
-      cursor: pointer;
-      outline: none;
-      transition: border-color 0.2s ease;
-    }
-
-    .wallpaper-card:hover,
-    .wallpaper-card:focus-visible {
-      border-color: var(--gold);
-    }
-
-    .wallpaper-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      opacity: 0;
-      transition: transform 0.35s ease, opacity 0.25s ease;
-    }
-
-    .wallpaper-card.loaded img {
-      opacity: 1;
-    }
-
-    .wallpaper-card:hover img {
-      transform: scale(1.03);
-    }
-
-    .card-spinner {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 24px;
-      height: 24px;
-      margin: -12px 0 0 -12px;
-      border: 2px solid rgba(201, 162, 39, 0.22);
-      border-top-color: var(--gold);
-      border-radius: 50%;
-      animation: card-spin 0.75s linear infinite;
-      pointer-events: none;
-    }
-
-    .wallpaper-card.loaded .card-spinner {
-      display: none;
-    }
-
-    @keyframes card-spin {
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    .empty-category {
-      color: var(--gray);
-      font-size: 14px;
-      padding: 12px 0 20px;
-    }
-
-    .show-more-wrap {
-      display: flex;
-      justify-content: center;
-      margin-top: 24px;
-    }
-
-    .show-more-btn {
-      background: transparent;
-      color: var(--gold);
-      border: 1px solid var(--gold);
-      padding: 10px 28px;
-      border-radius: var(--radius);
-      font-size: 13px;
-      font-weight: 600;
-      transition: all 0.2s ease;
-    }
-
-    .show-more-btn:hover {
-      background: var(--gold);
-      color: #0B0B0B;
-    }
-
-    /* PREVIEW OVERLAY */
-    .preview-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      background: rgba(0, 0, 0, 0.94);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      overflow-y: auto;
-    }
-
-    .preview-overlay.show {
-      display: flex;
-    }
-
-    .preview-modal {
-      position: relative;
-      width: 100%;
-      max-width: 420px;
-      margin: auto;
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .preview-media-container {
-      position: relative;
-      width: 100%;
-      height: min(62vh, 580px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .preview-image {
-      max-width: 100%;
-      max-height: 100%;
-      aspect-ratio: 9 / 16;
-      object-fit: cover;
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.7);
-      user-select: none;
-    }
-
-    .preview-arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: rgba(20, 20, 20, 0.85);
-      color: var(--cream);
-      font-size: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: all 0.2s;
-      z-index: 5;
-    }
-
-    .preview-arrow:hover {
-      background: #252525;
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-
-    .preview-arrow-prev { left: 8px; }
-    .preview-arrow-next { right: 8px; }
-
-    .preview-meta {
-      margin-top: 14px;
-      width: 100%;
-    }
-
-    .preview-category {
-      color: var(--gold);
-      font-size: 12px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 4px;
-    }
-
-    .preview-title {
-      color: var(--cream);
-      font-size: 19px;
-      font-weight: 700;
-    }
-
-    .preview-actions {
-      display: flex;
-      gap: 10px;
-      width: 100%;
-      margin-top: 16px;
-    }
-
-    .preview-actions .btn-gold-filled,
-    .preview-actions .btn-gold-outline,
-    .preview-actions .btn-close {
-      flex: 1;
-      padding: 11px 10px;
-      font-size: 13px;
-      border-radius: var(--radius);
-      font-weight: 600;
-    }
-
-    .btn-close {
-      background: var(--card);
-      color: var(--cream);
-      border: 1px solid var(--border);
-      transition: background-color 0.2s;
-    }
-
-    .btn-close:hover {
-      background: #222222;
-    }
-
-    .preview-help {
-      margin-top: 12px;
-      color: var(--gray);
-      font-size: 11px;
-      line-height: 1.5;
-    }
-
-    /* REPORT MODAL */
-    .report-modal {
-      position: absolute;
-      inset: 0;
-      background: rgba(11, 11, 11, 0.96);
-      border-radius: var(--radius);
-      border: 1px solid var(--border);
-      display: none;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      padding: 24px;
-      z-index: 15;
-    }
-
-    .report-modal.show {
-      display: flex;
-    }
-
-    .report-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--cream);
-      margin-bottom: 16px;
-    }
-
-    .report-options {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      width: 100%;
-      margin-bottom: 16px;
-    }
-
-    .report-option-btn {
-      background: var(--card);
-      color: var(--cream);
-      border: 1px solid var(--border);
-      padding: 12px;
-      border-radius: var(--radius);
-      font-size: 13px;
-      font-weight: 500;
-      transition: all 0.2s;
-    }
-
-    .report-option-btn:hover {
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-
-    .report-cancel-btn {
-      background: transparent;
-      color: var(--gray);
-      border: none;
-      font-size: 13px;
-      padding: 8px 16px;
-    }
-
-    .report-cancel-btn:hover {
-      color: var(--cream);
-    }
-
-    /* TOAST */
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%) translateY(40px);
-      background: var(--card);
-      color: var(--cream);
-      border: 1px solid var(--gold);
-      padding: 12px 24px;
-      border-radius: 30px;
-      font-size: 13px;
-      font-weight: 500;
-      opacity: 0;
-      pointer-events: none;
-      transition: transform 0.25s ease, opacity 0.25s ease;
-      z-index: 300;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
-    }
-
-    .toast.show {
-      transform: translateX(-50%) translateY(0);
-      opacity: 1;
-    }
-
-    /* FOOTER */
-    .footer {
-      border-top: 1px solid var(--border);
-      background: var(--bg);
-      margin-top: auto;
-    }
-
-    .footer-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 36px 20px 28px;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .footer-top {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 20px;
-    }
-
-    .footer-brand-sub {
-      color: var(--gray);
-      font-size: 13px;
-      margin-top: 8px;
-    }
-
-    .footer-links {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-    }
-
-    .footer-links a {
-      color: var(--gray);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 500;
-      transition: color 0.2s;
-    }
-
-    .footer-links a:hover {
-      color: var(--gold);
-    }
-
-    .footer-bottom {
-      text-align: center;
-      color: var(--dim);
-      font-size: 12px;
-      padding-top: 16px;
-      border-top: 1px solid var(--border);
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff" id="themeMeta">
+<title>Peak Wall — Wallpapers for Every Screen</title>
+<meta name="description" content="Discover beautiful wallpapers for your phone and desktop on Peak Wall. Explore Islamic, nature, aesthetic, flower, car, animal and minimal wallpapers.">
+<meta name="google-site-verification" content="e2RrqWDlKxHOPt0hT0SbW2dvhjsUgITfsuQwy6ZZhjY" />
+<meta name="robots" content="index, follow" />
+<meta property="og:title" content="Peak Wall — Wallpapers for Every Screen" />
+<meta property="og:description" content="Discover beautiful wallpapers for your phone and desktop on Peak Wall. Explore Islamic, nature, aesthetic, flower, car, animal and minimal wallpapers." />
+<meta property="og:type" content="website" />
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8156133961234793" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#fff;--panel:#fff;--soft:#f5f6f7;--ink:#17191c;--muted:#737b84;--line:#e7e9ec;--accent:#3769e8;--accent2:#eaf0ff;--shadow:0 18px 55px rgba(20,30,50,.13)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;overflow-x:hidden}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;transition:background .2s,color .2s;overflow-x:hidden}body.dark{--bg:#101214;--panel:#171a1d;--soft:#202428;--ink:#f4f5f6;--muted:#a0a7af;--line:#2c3238;--accent:#83a6ff;--accent2:#202d49;--shadow:0 18px 55px rgba(0,0,0,.5)}
+button,input,textarea,select{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer}.wrap{width:min(1440px,100%);padding:0 34px;margin:auto}
+header{height:74px;position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-size:22px;font-weight:850;letter-spacing:-1px;white-space:nowrap}
+.mark{width:36px;height:36px;border-radius:11px;background:#17191c;color:#fff;display:grid;place-items:center;font-size:24px;font-weight:900;font-family:Georgia,serif;font-style:italic;line-height:1;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}.dark .mark{background:#f4f5f6;color:#101214}
+.mainnav{display:flex;align-items:center;gap:22px;overflow:auto;scrollbar-width:none}.mainnav::-webkit-scrollbar{display:none}.mainnav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:12px;font-weight:700}.mainnav a:hover,.mainnav a.active{color:var(--ink)}
+.navright{display:flex;gap:9px;align-items:center}.iconbtn,.outlinebtn{height:39px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:11px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}.iconbtn{width:39px;font-size:17px}.outlinebtn{padding:0 13px;font-size:12px;font-weight:750;white-space:nowrap}.outlinebtn:hover{border-color:var(--accent);color:var(--accent)}
+main{min-height:70vh}.hero{text-align:center;padding:69px 0 30px}.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--line);border-radius:30px;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.25px}.pulse{width:7px;height:7px;border-radius:50%;background:#30b77a}.hero h1{font-size:clamp(40px,6vw,72px);letter-spacing:-4px;line-height:1.03;margin:21px 0 15px;font-weight:880}.hero h1 em{font-style:normal;color:var(--accent)}.hero p{max-width:590px;margin:0 auto 26px;color:var(--muted);font-size:15px;line-height:1.75}
+.search{max-width:690px;margin:auto;display:flex;align-items:center;gap:11px;padding:7px 8px 7px 17px;border:1px solid var(--line);background:var(--panel);border-radius:15px;box-shadow:0 9px 32px rgba(20,30,50,.06)}.search .glass{font-size:21px;color:var(--muted)}.search input{height:42px;min-width:0;flex:1;border:0;outline:0;background:transparent;color:var(--ink);font-size:13px}.primary{border:0;background:var(--ink);color:var(--bg);border-radius:10px;padding:12px 19px;font-size:12px;font-weight:800}.primary:disabled{opacity:.6;cursor:not-allowed}.trending{margin-top:13px;color:var(--muted);font-size:11px}.trending button{border:0;background:none;color:var(--muted);font-size:11px;padding:4px}.trending button:hover{color:var(--accent)}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:29px 0 17px}.sectionhead h2{font-size:22px;letter-spacing:-.7px;margin:0 0 5px}.sectionhead p{font-size:12px;color:var(--muted);margin:0}.textlink{color:var(--accent);text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap}
+.categoryrow{display:grid;grid-template-columns:repeat(7,1fr);gap:11px;margin:18px 0 31px}.catcard{position:relative;height:112px;border-radius:13px;overflow:hidden;text-decoration:none;color:white;background:#222}.catcard img{width:100%;height:100%;object-fit:cover;transition:transform .3s}.catcard:hover img{transform:scale(1.07)}.catcard:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,rgba(0,0,0,.72))}.catcard span{position:absolute;z-index:1;left:11px;bottom:10px;font-size:12px;font-weight:800}
+.filters{display:flex;gap:8px;overflow:auto;padding:12px 0;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.chip{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:30px;padding:9px 14px;font-size:11px;font-weight:750}.chip:hover{color:var(--ink);border-color:var(--ink)}.chip.active{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.grid{columns:4 220px;column-gap:16px;margin-top:12px}.wall{position:relative;break-inside:avoid;margin:0 0 16px;border-radius:13px;overflow:hidden;background:var(--soft);cursor:pointer;isolation:isolate}.wall>img{display:block;width:100%;height:auto;min-height:150px;object-fit:cover;transition:transform .4s}.wall:hover>img{transform:scale(1.035)}.wall:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.68));opacity:0;transition:.2s;pointer-events:none}.wall:hover:after{opacity:1}.wallmeta{position:absolute;z-index:2;left:13px;right:13px;bottom:11px;color:white;display:flex;justify-content:space-between;align-items:end;opacity:0;transition:.2s;pointer-events:none}.wall:hover .wallmeta{opacity:1}.wallmeta b{font-size:12px}.wallmeta small{display:block;color:#e8e8e8;font-size:10px;margin-top:3px}.heart{position:absolute;z-index:3;right:9px;top:9px;width:33px;height:33px;border:0;border-radius:50%;background:rgba(255,255,255,.94);color:#202124;font-size:17px;display:grid;place-items:center}.heart.on{color:#e34367}.walltag{position:absolute;z-index:2;left:9px;top:9px;padding:5px 7px;border-radius:6px;background:rgba(15,18,20,.64);color:white;font-size:9px;font-weight:850;letter-spacing:.3px}
+.empty{display:none;text-align:center;padding:55px 10px;color:var(--muted);font-size:13px}.loadwrap{text-align:center;padding:22px 0 65px}.load{background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:12px 21px;border-radius:11px;font-size:12px;font-weight:800}
+.statusmsg{text-align:center;font-size:12px;color:var(--muted);padding:10px 0 6px}
+.pagehero{padding:48px 0 13px}.pagehero .eyebrow{font-size:10px;color:var(--accent);font-weight:850;letter-spacing:1px;text-transform:uppercase}.pagehero h1{font-size:clamp(32px,5vw,52px);letter-spacing:-2.4px;margin:10px 0 9px}.pagehero p{max-width:670px;color:var(--muted);font-size:13px;line-height:1.75;margin:0}
+.contentbox{max-width:850px;padding:14px 0 70px}.contentbox h2{font-size:19px;margin:27px 0 9px}.contentbox p,.contentbox li{color:var(--muted);font-size:13px;line-height:1.85}.contentbox ul{padding-left:20px}.contentbox a{color:var(--accent);text-decoration:underline}
+.categoryintro{display:flex;align-items:center;gap:14px;padding:20px 0 12px}.categoryintro img{width:74px;height:74px;object-fit:cover;border-radius:12px}.categoryintro h2{margin:0 0 5px;font-size:19px}.categoryintro p{margin:0;color:var(--muted);font-size:12px}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;border-top:1px solid var(--line);padding:38px 0 66px}.feature h2{font-size:29px;letter-spacing:-1.2px;margin:0 0 10px}.feature p{color:var(--muted);font-size:13px;line-height:1.8}.feature img{width:100%;height:220px;object-fit:cover;border-radius:17px}
+.form{max-width:620px;padding:20px 0 70px}.field{display:grid;gap:7px;margin:15px 0}.field label{font-size:12px;font-weight:800}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);padding:12px;font-size:13px;outline:0}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent)}.field textarea{min-height:120px;resize:vertical}.hint{font-size:11px;color:var(--muted);line-height:1.6}
+.checkrow{display:flex;align-items:flex-start;gap:10px;margin:16px 0;font-size:12px;color:var(--muted);line-height:1.6}.checkrow input{width:17px;height:17px;margin-top:2px;accent-color:var(--accent);flex-shrink:0}.checkrow a{color:var(--accent)}
+.msgbox{display:none;padding:12px 14px;border-radius:10px;font-size:12px;font-weight:600;margin:14px 0}.msgbox.error{display:block;background:rgba(227,67,103,.1);color:#e34367;border:1px solid rgba(227,67,103,.3)}.msgbox.success{display:block;background:rgba(48,183,122,.12);color:#20945f;border:1px solid rgba(48,183,122,.3)}.msgbox a{color:inherit;text-decoration:underline;margin-left:6px}
+.contactemail{display:inline-block;margin:8px 0 12px;font-size:15px;font-weight:800;color:var(--accent);text-decoration:underline}
+footer{border-top:1px solid var(--line);padding:26px 0 32px;color:var(--muted);font-size:11px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.foot a{color:var(--muted);text-decoration:none;margin-left:14px}.foot a:hover{color:var(--ink)}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:60;display:none;align-items:center;justify-content:center;padding:18px}.overlay.show{display:flex}.modal{position:relative;width:min(920px,100%);max-height:94vh;overflow:auto;border-radius:16px;background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}.modal-img-wrap{position:relative;background:#101214;display:flex;align-items:center;justify-content:center}.modal-img-wrap>img{display:block;width:100%;max-height:67vh;object-fit:contain;background:#101214}.close{position:absolute;z-index:4;right:12px;top:12px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(0,0,0,.65);color:white;font-size:21px;display:grid;place-items:center}
+.modal-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:38px;height:38px;border:0;border-radius:50%;background:rgba(0,0,0,.58);color:#fff;font-size:20px;display:grid;place-items:center}.modal-nav:hover{background:rgba(0,0,0,.8)}.modal-nav.prev{left:12px}.modal-nav.next{right:12px}
+.modalbody{padding:15px 18px 17px}.modalrow{display:flex;justify-content:space-between;align-items:center;gap:14px}.modalrow h3{margin:0;font-size:16px}.modalrow p{margin:4px 0 0;color:var(--muted);font-size:11px}.tools{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}.tool{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:9px;padding:9px 12px;font-size:11px;font-weight:800;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:4px}.tool.active{color:#e34367}
+.reportbox{display:none;margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}.reportbox.show{display:block}.reportbox h4{margin:0 0 10px;font-size:12px}.reportopts{display:flex;flex-wrap:wrap;gap:8px}.reportopt{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:8px 12px;font-size:11px;font-weight:700}.reportopt:hover{border-color:var(--accent);color:var(--accent)}
+.relatedtitle{font-size:13px;font-weight:850;margin:19px 0 10px}.related{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}.related img{width:100%;height:90px;object-fit:cover;border-radius:8px;cursor:pointer}
+.uploadmodal{width:min(480px,100%);padding:24px}.uploadmodal h2{margin:0 0 7px}.uploadmodal p{color:var(--muted);font-size:12px;line-height:1.6}.drop{border:1.5px dashed var(--line);border-radius:13px;padding:25px 12px;text-align:center;margin:17px 0}.drop input{max-width:100%;font-size:11px}.mobilemenu{display:none}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:30px;font-size:12px;font-weight:700;z-index:90;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:var(--shadow)}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:980px){.mainnav{gap:13px}.mainnav a{font-size:11px}.categoryrow{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:760px){.wrap{padding:0 16px}header{height:62px}.brand{font-size:20px}.mark{width:33px;height:33px}.mainnav{display:none}.mobilemenu{display:block}.navright{gap:6px}.iconbtn{width:36px;height:36px}.outlinebtn{height:36px;padding:0 10px}.hero{padding:49px 0 24px}.hero h1{letter-spacing:-2.5px}.hero p{font-size:13px}.categoryrow{grid-template-columns:repeat(4,1fr);gap:8px}.catcard{height:91px}.catcard span{font-size:10px;left:8px;bottom:8px}.sectionhead{margin-top:24px}.grid{columns:2 140px;column-gap:9px}.wall{margin-bottom:9px;border-radius:10px}.wallmeta{display:none}.wall:after{display:none}.heart{width:29px;height:29px;right:7px;top:7px}.walltag{left:7px;top:7px;font-size:8px}.feature{grid-template-columns:1fr;gap:15px;padding:28px 0 42px}.feature img{height:180px}.modalrow{align-items:flex-start;flex-direction:column}.tools{width:100%}.tool{flex:1;text-align:center}.related{grid-template-columns:repeat(4,1fr)}.related img{height:65px}.pagehero{padding-top:35px}}
+@media(max-width:390px){.wrap{padding:0 12px}.categoryrow{grid-template-columns:repeat(4,1fr)}.catcard{height:78px}.outlinebtn{font-size:10px;padding:0 8px}.grid{columns:2 125px}}
+</style>
 </head>
 <body>
-  <header class="header">
-    <div class="header-inner">
-      <a href="/index.html" class="brand" aria-label="Apna Wallpaper Home">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="#C9A227"/>
-          <path d="M18.5 3.5L19.2 5.3L21 6L19.2 6.7L18.5 8.5L17.8 6.7L16 6L17.8 5.3L18.5 3.5Z" fill="#C9A227"/>
-        </svg>
-        <span class="brand-name">Apna Wallpaper</span>
-      </a>
-      <div class="header-actions">
-        <a href="/upload.html" class="btn-gold-outline">Upload</a>
-        <button class="menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
-      <nav class="dropdown-menu" id="dropdown-menu" aria-label="Navigation menu">
-        <a href="/index.html" class="dropdown-item">Home</a>
-        <a href="#categories-start" class="dropdown-item">Categories</a>
-        <a href="/upload.html" class="dropdown-item">Upload</a>
-      </nav>
-    </div>
-  </header>
+<header><div class="wrap nav">
+<a class="brand" href="#/home" aria-label="Peak Wall home"><span class="mark">P</span><span>Peak Wall</span></a>
+<nav class="mainnav" id="mainnav">
+<a href="#/home" data-route="home">Home</a><a href="#/explore" data-route="explore">Explore</a><a href="#/wallpapers" data-route="wallpapers">Wallpapers</a><a href="#/popular-wallpapers" data-route="popular-wallpapers">Popular</a><a href="#/latest-wallpapers" data-route="latest-wallpapers">Latest</a><a href="#/upload-wallpaper" data-route="upload-wallpaper">Upload</a>
+</nav>
+<div class="navright"><button class="iconbtn" id="themeBtn" aria-label="Toggle theme">☾</button><a class="outlinebtn" href="#/upload-wallpaper">＋ Upload</a><button class="iconbtn mobilemenu" id="menuBtn" aria-label="Open menu">☰</button></div>
+</div></header>
+<main class="wrap" id="app"></main>
+<footer><div class="wrap foot"><span>© 2026 Peak Wall. Find your perfect view.</span><span><a href="#/about-us">About Us</a><a href="#/contact-us">Contact Us</a><a href="#/privacy-policy">Privacy</a><a href="#/terms-conditions">Terms</a></span></div></footer>
+<div class="overlay" id="preview"><div class="modal"><button class="close" id="closePreview" aria-label="Close preview">×</button><div class="modal-img-wrap"><button class="modal-nav prev" id="prevPreview" aria-label="Previous wallpaper">‹</button><img id="previewImg" src="" alt="Wallpaper preview" referrerpolicy="no-referrer"><button class="modal-nav next" id="nextPreview" aria-label="Next wallpaper">›</button></div><div class="modalbody"><div class="modalrow"><div><h3 id="previewTitle">Wallpaper</h3><p id="previewCategory">Category</p></div></div><div class="tools"><button class="tool" id="likeBtn">♡ Like</button><button class="tool" id="favBtn">♡ Favorite</button><button class="tool" id="downloadBtn" type="button">↓ Download</button><button class="tool" id="shareBtn" type="button">↗ Share</button><a class="tool" id="fullBtn" href="#" target="_blank" rel="noopener">⛶ Full size</a><button class="tool" id="reportBtn" type="button">⚑ Report</button></div><div class="reportbox" id="reportBox"><h4>Why are you reporting this wallpaper?</h4><div class="reportopts"><button class="reportopt" type="button" data-reason="Inappropriate content">Inappropriate content</button><button class="reportopt" type="button" data-reason="Copyright / stolen">Copyright / stolen</button><button class="reportopt" type="button" data-reason="Low quality / broken">Low quality / broken</button><button class="reportopt" type="button" id="reportCancel">Cancel</button></div></div><div class="relatedtitle">Related wallpapers</div><div class="related" id="related"></div></div></div></div>
+<div class="overlay" id="uploadOverlay"><div class="modal uploadmodal"><button class="close" id="closeUpload" aria-label="Close upload">×</button><h2>Upload wallpaper</h2><p>Choose a wallpaper from your device to upload and share on Peak Wall.</p><div class="drop"><div style="font-size:28px">⇧</div><p>Select an image file</p><input id="fileInput" type="file" accept="image/*"></div><p class="hint">Need category, title or credits? Use the <a href="#/upload-wallpaper" onclick="document.getElementById('uploadOverlay').classList.remove('show')">full Upload page</a>.</p><div id="uploadPreview"></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const supabaseUrl = 'https://klhysrbbbvlmzwdycuky.supabase.co';
+const supabaseKey = 'sb_publishable_AoXsUMgxJi8a98qlL-N-NA_eeQTcOI3';
+const supabaseClient = window.supabase ? window.supabase.createClient(supabaseUrl, supabaseKey) : null;
+const STORAGE_KEY = "apna-wallpaper-last-category";
 
-  <section class="hero">
-    <div class="hero-eyebrow">A LITTLE BEAUTY FOR EVERY SCREEN</div>
-    <h1 class="hero-title">Beautiful<br>Wallpapers<br>for Your Phone</h1>
-    <p class="hero-subtitle">Discover thoughtfully selected backgrounds that bring a touch of beauty and personality to your screen.</p>
-    <div class="hero-actions">
-      <a href="#categories-start" class="btn-gold-filled">Browse Wallpapers</a>
-      <a href="/upload.html" class="btn-gold-outline">Upload Yours</a>
-    </div>
-  </section>
+const categories=[
+{name:"Islamic",slug:"islamic-wallpapers",desc:"Peaceful Islamic wallpapers and beautiful architecture.",cover:"photo-1564769625905-50e93615e769"},
+{name:"Nature",slug:"nature-wallpapers",desc:"Beautiful landscapes, mountains, forests and oceans.",cover:"photo-1470770841072-f978cf4d019e"},
+{name:"Aesthetic",slug:"aesthetic-wallpapers",desc:"Aesthetic colours, moods and creative visual inspiration.",cover:"photo-1497250681960-ef046c08a56e"},
+{name:"Flowers",slug:"flower-wallpapers",desc:"Fresh floral wallpapers, petals and botanical details.",cover:"photo-1490750967868-88aa4486c946"},
+{name:"Cars",slug:"car-wallpapers",desc:"Beautiful cars, automotive details and road-inspired wallpapers.",cover:"photo-1503376780353-7e6692767b70"},
+{name:"Animals",slug:"animal-wallpapers",desc:"Wildlife, pets and wonderful animal photography.",cover:"photo-1549366021-9f761d450615"},
+{name:"Minimal",slug:"minimal-wallpapers",desc:"Clean, simple and minimal wallpapers for a calm screen.",cover:"photo-1494438639946-1ebd1d20bf85"}
+];
 
-  <div class="category-bar-wrap">
-    <div class="category-bar" id="category-bar" role="tablist" aria-label="Wallpaper categories"></div>
-  </div>
+const imgurl=(id,w=800)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=85`;
 
-  <main class="main-content" id="categories-start">
-    <div class="status-message" id="status-message">Loading wallpapers...</div>
-    <div id="sections-container"></div>
-  </main>
+const demoSeed=[
+["Mountain Escape","Nature","photo-1464822759023-fed622ff2c3b",true],["Golden Coast","Nature","photo-1500530855697-b586d89ba3ee",true],
+["Classic Roadster","Cars","photo-1503376780353-7e6692767b70",true],["Peaceful Lake","Nature","photo-1470770841072-f978cf4d019e",false],
+["Desert Dunes","Minimal","photo-1509316785289-025f5b846b35",true],["Wild Beauty","Animals","photo-1549366021-9f761d450615",false],
+["Modern Lines","Aesthetic","photo-1487958449943-2429e8be8625",false],["Floral Detail","Flowers","photo-1490750967868-88aa4486c946",true],
+["Ocean Blue","Nature","photo-1500375592092-40eb2168fd21",true],["Night Sky","Aesthetic","photo-1519608487953-e999c86e7455",false],
+["Calm Interior","Minimal","photo-1600210492486-724fe5c67fb0",false],["Curious Cat","Animals","photo-1533738363-b7f9aef128ce",true],
+["Starry Peaks","Nature","photo-1519681393784-d120267933ba",true],["Red Sports Car","Cars","photo-1492144534655-ae79c964c9d7",false],
+["Flower Garden","Flowers","photo-1499002238440-d264edd596ec",false],["Mosque Architecture","Islamic","photo-1564769625905-50e93615e769",true],
+["Forest Path","Nature","photo-1448375240586-882707db888b",false],["Snow Mountains","Nature","photo-1454496522488-7a8e488e8606",true],
+["City Architecture","Aesthetic","photo-1511818966892-d7d671e672a2",false],["Minimal Space","Minimal","photo-1494438639946-1ebd1d20bf85",false],
+["Soft Petals","Flowers","photo-1494976388531-d1058494cdd8",false],["Desert Drive","Cars","photo-1503736334956-4c8f8e92946d",true]
+].map((p,idx)=>({
+  id:`demo-${idx}`,
+  title:p[0],
+  category:p[1],
+  thumb:imgurl(p[2],650),
+  preview:imgurl(p[2],1800),
+  full:imgurl(p[2],2400),
+  popular:p[3],
+  isSupabase:false
+}));
 
-  <div class="preview-overlay" id="preview-overlay" role="dialog" aria-modal="true" aria-label="Wallpaper Preview">
-    <div class="preview-modal" id="preview-modal">
-      <div class="preview-media-container">
-        <img id="preview-image" class="preview-image" src="" alt="Wallpaper preview">
-        <button class="preview-arrow preview-arrow-prev" id="preview-prev" aria-label="Previous wallpaper">&#8249;</button>
-        <button class="preview-arrow preview-arrow-next" id="preview-next" aria-label="Next wallpaper">&#8250;</button>
-      </div>
+let allWallpapers=[...demoSeed];
+let supabaseLoaded=false;
+let supabaseStatus="";
+let currentViewList=[...allWallpapers];
 
-      <div class="preview-meta">
-        <div class="preview-category" id="preview-category"></div>
-        <h2 class="preview-title" id="preview-title"></h2>
-      </div>
+const app=document.getElementById("app");
+const saved=new Set(JSON.parse(localStorage.getItem("peakwall-saved")||"[]").map(String));
+const liked=new Set(JSON.parse(localStorage.getItem("peakwall-liked")||"[]").map(String));
+let route="home",activePhotoIdx=0,query="",categoryFilter="All",visible=12;
+let selectedFileObjectUrl=null;
+let toastTimer=null;
 
-      <div class="preview-actions">
-        <button class="btn-gold-filled" id="preview-download">Download</button>
-        <button class="btn-gold-outline" id="preview-report">Report</button>
-        <button class="btn-close" id="close-preview">Close</button>
-      </div>
-      <p class="preview-help">To set on phone: open the image, tap Save, then set it as wallpaper from your phone settings.</p>
+function showToast(msg){
+  const t=document.getElementById("toast");
+  t.textContent=msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove("show"),3000);
+}
 
-      <div class="report-modal" id="report-modal">
-        <h3 class="report-title">Report Wallpaper</h3>
-        <div class="report-options">
-          <button class="report-option-btn" data-reason="Wrong image">Wrong image</button>
-          <button class="report-option-btn" data-reason="Not a wallpaper">Not a wallpaper</button>
-          <button class="report-option-btn" data-reason="Inappropriate content">Inappropriate content</button>
-          <button class="report-option-btn" data-reason="Other">Other</button>
-        </div>
-        <button class="report-cancel-btn" id="report-cancel">Cancel</button>
-      </div>
-    </div>
-  </div>
+function escapeHtml(str){
+  return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
 
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+function fileToDataUrl(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(reader.result);
+    reader.onerror=error=>reject(error);
+    reader.readAsDataURL(file);
+  });
+}
 
-  <footer class="footer">
-    <div class="footer-inner">
-      <div class="footer-top">
-        <div>
-          <a href="/index.html" class="brand">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="#C9A227"/>
-              <path d="M18.5 3.5L19.2 5.3L21 6L19.2 6.7L18.5 8.5L17.8 6.7L16 6L17.8 5.3L18.5 3.5Z" fill="#C9A227"/>
-            </svg>
-            <span class="brand-name">Apna Wallpaper</span>
-          </a>
-          <p class="footer-brand-sub">Beautiful Wallpapers for Your Phone</p>
-        </div>
-        <div class="footer-links">
-          <a href="/index.html">Home</a>
-          <a href="#categories-start">Categories</a>
-          <a href="/upload.html">Upload</a>
-          <a href="/privacy.html">Privacy</a>
-          <a href="/terms.html">Terms</a>
-          <a href="/about.html">About</a>
-          <a href="/contact.html">Contact</a>
-        </div>
-      </div>
-      <div class="footer-bottom">© 2026 Apna Wallpaper. All rights reserved.</div>
-    </div>
-  </footer>
-
-  <script>
-    // =========================================================================
-    // 1. SUPABASE & CATEGORIES CONFIGURATION
-    // =========================================================================
-    const supabaseUrl = 'https://klhysrbbbvlmzwdycuky.supabase.co';
-    const supabaseKey = 'sb_publishable_AoXsUMgxJi8a98qlL-N-NA_eeQTcOI3';
-    const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
-
-    const CATEGORIES = [
-      "Islamic",
-      "Nature",
-      "Aesthetic",
-      "Minimal",
-      "Space",
-      "Flowers"
-    ];
-
-    const PAGE_SIZE = 10;
-    const categoryCounts = {};
-    CATEGORIES.forEach(cat => { categoryCounts[cat] = PAGE_SIZE; });
-
-    let activeCategory = "All";
-    let allWallpapers = [];
-    let previewList = [];
-    let previewIndex = 0;
-
-    // =========================================================================
-    // 2. HEADER DROPDOWN MENU
-    // =========================================================================
-    const menuBtn = document.getElementById("menu-btn");
-    const dropdownMenu = document.getElementById("dropdown-menu");
-
-    menuBtn.addEventListener("click", (e) => {
-      e.stopPropagation();
-      const isOpen = dropdownMenu.classList.toggle("show");
-      menuBtn.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    dropdownMenu.querySelectorAll("a").forEach(link => {
-      link.addEventListener("click", () => {
-        dropdownMenu.classList.remove("show");
-        menuBtn.setAttribute("aria-expanded", "false");
-      });
-    });
-
-    document.addEventListener("click", (e) => {
-      if (!dropdownMenu.contains(e.target) && e.target !== menuBtn) {
-        dropdownMenu.classList.remove("show");
-        menuBtn.setAttribute("aria-expanded", "false");
-      }
-    });
-
-    // =========================================================================
-    // 3. CATEGORY BAR, LOAD & RENDER CATEGORY SECTIONS
-    // =========================================================================
-    const categoryBar = document.getElementById("category-bar");
-    const statusMessage = document.getElementById("status-message");
-    const sectionsContainer = document.getElementById("sections-container");
-
-    function renderCategoryBar() {
-      categoryBar.innerHTML = "";
-      const items = ["All", ...CATEGORIES];
-
-      items.forEach(cat => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "cat-pill" + (activeCategory === cat ? " active" : "");
-        btn.textContent = cat;
-        btn.setAttribute("role", "tab");
-        btn.setAttribute("aria-selected", String(activeCategory === cat));
-        btn.addEventListener("click", () => {
-          activeCategory = cat;
-          renderCategoryBar();
-          renderSections();
-          document.getElementById("categories-start").scrollIntoView({ behavior: "smooth" });
-        });
-        categoryBar.appendChild(btn);
-      });
+async function loadWallpapers(){
+  if(!supabaseClient){
+    supabaseLoaded=true;
+    return;
+  }
+  try{
+    const {data,error}=await supabaseClient
+      .from('wallpapers')
+      .select('*')
+      .order('created_at',{ascending:false});
+    if(error) throw error;
+    const remoteItems=(data||[]).map(row=>({
+      id:String(row.id),
+      rawId:row.id,
+      title:(row.category||"Mobile")+" Wallpaper"+(row.uploaded_by&&row.uploaded_by!=="Anonymous"?" by "+row.uploaded_by:""),
+      category:row.category||"Minimal",
+      thumb:row.image_url,
+      preview:row.image_url,
+      full:row.image_url,
+      popular:false,
+      isSupabase:true
+    }));
+    allWallpapers=[...remoteItems,...demoSeed];
+    supabaseStatus="";
+    supabaseLoaded=true;
+    if(route!=="upload-wallpaper"&&route!=="about-us"&&route!=="contact-us"&&route!=="privacy-policy"&&route!=="terms-conditions"){
+      filterCurrent();
     }
+  }catch(err){
+    console.warn("Unable to reach Supabase while loading wallpapers:",err&&err.message?err.message:err);
+    supabaseLoaded=true;
+  }
+}
 
-    renderCategoryBar();
+function getFilteredList(baseRoute){
+  let base=allWallpapers;
+  if(baseRoute==="popular-wallpapers") base=allWallpapers.filter(p=>p.popular);
+  else if(baseRoute==="latest-wallpapers") base=[...allWallpapers];
+  else{
+    const catObj=categories.find(c=>c.slug===baseRoute);
+    if(catObj) base=allWallpapers.filter(p=>p.category===catObj.name);
+    else if(categoryFilter!=="All") base=allWallpapers.filter(p=>p.category===categoryFilter);
+  }
+  const q=query.trim().toLowerCase();
+  return base.filter(p=>!q||`${p.title} ${p.category}`.toLowerCase().includes(q));
+}
 
-    async function loadWallpapers() {
-      statusMessage.style.display = "block";
-      statusMessage.className = "status-message";
-      statusMessage.textContent = "Loading wallpapers...";
-      sectionsContainer.innerHTML = "";
+function wallCard(p){
+  const sid=String(p.id);
+  const safeTitle=escapeHtml(p.title);
+  const safeCat=escapeHtml(p.category);
+  return `<article class="wall" data-open="${escapeHtml(sid)}" tabindex="0" role="button" aria-label="View ${safeTitle}"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${escapeHtml(p.thumb)}" alt="${safeTitle} wallpaper" onerror="this.closest('.wall').style.display='none'"><span class="walltag">WALLPAPER</span><button class="heart ${saved.has(sid)?"on":""}" data-fav="${escapeHtml(sid)}" aria-label="Add to favorites">${saved.has(sid)?"♥":"♡"}</button><div class="wallmeta"><div><b>${safeTitle}</b><small>${safeCat} wallpaper</small></div></div></article>`;
+}
 
-      try {
-        const { data, error } = await supabaseClient
-          .from('wallpapers')
-          .select('*')
-          .order('created_at', { ascending: false });
+function gallery(list){
+  currentViewList=list;
+  const html=list.slice(0,visible).map(p=>wallCard(p)).join("");
+  return `<div class="grid">${html}</div><div class="empty" id="empty" style="display:${list.length?"none":"block"}">${list.length?"":"No wallpapers found. Try another search."}</div><div class="loadwrap"><button class="load" id="loadMore" style="display:${list.length>visible?"inline-block":"none"}">Load more wallpapers ↓</button></div>`;
+}
 
-        if (error) throw error;
+function searchBar(){
+  return `<div class="search"><span class="glass">⌕</span><input id="searchInput" placeholder="Search wallpapers, nature, cars..." value="${escapeHtml(query)}"><button class="primary" id="searchBtn">Search</button></div>`;
+}
 
-        allWallpapers = (data || []).map(row => ({
-          id: row.id,
-          title: (row.category || "Mobile") + " Wallpaper" + (row.uploaded_by && row.uploaded_by !== "Anonymous" ? " by " + row.uploaded_by : ""),
-          category: row.category,
-          image: row.image_url
-        }));
+function filterChips(){
+  const names=["All",...categories.map(c=>c.name)];
+  return `<div class="filters" role="tablist" aria-label="Filter by category">${names.map(n=>`<button type="button" class="chip ${categoryFilter===n?"active":""}" data-cat="${escapeHtml(n)}">${escapeHtml(n)}</button>`).join("")}</div>`;
+}
 
-        statusMessage.style.display = "none";
-        renderSections();
-      } catch (err) {
-        console.error("Error loading wallpapers:", err);
-        statusMessage.className = "status-message error";
-        statusMessage.textContent = "Could not load wallpapers. Please refresh the page.";
+function catTiles(){
+  return `<div class="categoryrow">${categories.map(c=>`<a class="catcard" href="#/${c.slug}"><img loading="lazy" referrerpolicy="no-referrer" src="${imgurl(c.cover,400)}" alt="${c.name}"><span>${c.name}</span></a>`).join("")}</div>`;
+}
+
+function pageHero(kicker,title,desc){
+  return `<section class="pagehero"><div class="eyebrow">${kicker}</div><h1>${title}</h1><p>${desc}</p></section>`;
+}
+
+function homePage(){
+  visible=12;
+  categoryFilter="All";
+  const list=getFilteredList("home");
+  return `<section class="hero"><div class="pill"><span class="pulse"></span> YOUR WALLPAPER DESTINATION</div><h1>Find your next<br><em>favourite view.</em></h1><p>Discover beautiful wallpapers for your phone and desktop. Explore fresh visuals, save your favourites and find a new look for your screen.</p>${searchBar()}<div class="trending">Trending: <button type="button" data-q="Nature">Nature</button> · <button type="button" data-q="Cars">Cars</button> · <button type="button" data-q="Flowers">Flowers</button> · <button type="button" data-q="Minimal">Minimal</button></div></section><div class="sectionhead"><div><h2>Browse categories</h2><p>Find wallpapers by your favourite style.</p></div></div>${catTiles()}<div class="sectionhead"><div><h2>Explore wallpapers</h2><p>Handpicked visuals to refresh your screen.</p></div><a class="textlink" href="#/explore">View all →</a></div>${gallery(list)}<section class="feature"><div><h2>A better view starts here.</h2><p>From peaceful Islamic designs and nature scenes to cars, flowers, animals and minimal styles, Peak Wall brings beautiful wallpaper inspiration together in one place.</p><a class="textlink" href="#/wallpapers">Explore all wallpapers →</a></div><img referrerpolicy="no-referrer" src="${imgurl("photo-1470770841072-f978cf4d019e",1100)}" alt="Mountain lake wallpaper"></section>`;
+}
+
+function galleryPage(title,desc,routeName,kicker="PEAK WALL",showChips=false){
+  visible=12;
+  const list=getFilteredList(routeName);
+  return `${pageHero(kicker,title,desc)}${searchBar()}${showChips?filterChips():""}${gallery(list)}`;
+}
+
+function categoryPage(c){
+  visible=12;
+  const list=getFilteredList(c.slug);
+  return `${pageHero("WALLPAPER CATEGORY",c.name+" Wallpapers",c.desc)}<div class="categoryintro"><img referrerpolicy="no-referrer" src="${imgurl(c.cover,300)}" alt="${c.name}"><div><h2>${c.name} Collection</h2><p>Explore wallpapers in the ${c.name.toLowerCase()} category.</p></div></div>${searchBar()}${gallery(list)}`;
+}
+
+function aboutPage(){
+  return `${pageHero("PEAK WALL","About Peak Wall","Discover simple, inspiring wallpapers curated for phones and desktops across the world.")}<div class="contentbox"><h2>What this site is</h2><p>Peak Wall is a free collection of beautiful wallpapers across categories including Islamic, Nature, Aesthetic, Flowers, Cars, Animals, and Minimal.</p><h2>How it works</h2><p>Browse the collections, click any wallpaper to preview it in high resolution, save favorites locally, share links, or download directly to your device. Anyone can also contribute a wallpaper from the <a href="#/upload-wallpaper">Upload page</a>.</p><h2>Content rules</h2><p>Wallpapers must be original or free to use. No violent, explicit, or offensive images are allowed. Visitors can report any wallpaper that breaks these rules using the Report button inside the preview modal.</p><h2>Credits</h2><p>Uploaders may optionally enter their name, which is displayed alongside their uploaded wallpaper.</p></div>`;
+}
+
+function privacyPage(){
+  return `${pageHero("LEGAL","Privacy Policy","Last updated: December 2026 — How Peak Wall handles data, cookies, uploads, and advertising.")}<div class="contentbox"><h2>Who we are</h2><p>Peak Wall is a free website for browsing and sharing phone and desktop wallpapers.</p><h2>Information we collect</h2><p>When a visitor uploads a wallpaper, we save the image, the title, the chosen category, and the name typed (or "Anonymous" if left empty). When a visitor sends a report, we save the wallpaper reference and the reason. We do not ask for passwords, phone numbers, or payment details. Uploaded wallpapers, titles, and reports are stored with our database and file storage provider, Supabase.</p><h2>How we use information</h2><p>We use this information solely to display wallpapers on the site, keep collections organized, and review moderation or copyright reports.</p><h2>Cookies and advertising</h2><p>This site uses Google AdSense to display advertisements. Google and its partners may use cookies to show ads based on a visitor's previous visits to this site and other websites. Visitors can learn more and opt out of personalized advertising at <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google's Ads Settings</a>.</p><h2>Remembered choices</h2><p>Peak Wall stores your Dark/Light theme preference, saved favorites, liked wallpapers, and last selected upload category locally in your browser via localStorage.</p><h2>Copyright and removal</h2><p>If you own a wallpaper displayed on this site and want it credited or removed, please contact us on the <a href="#/contact-us">Contact Us</a> page and we will review and remove it promptly.</p></div>`;
+}
+
+function termsPage(){
+  return `${pageHero("LEGAL","Terms & Conditions","Last updated: December 2026 — Rules for browsing, downloading, and uploading wallpapers on Peak Wall.")}<div class="contentbox"><h2>Using the site</h2><p>Peak Wall is a free platform where you can browse, preview, download, and set wallpapers on your phone or computer. By accessing this site, you agree to use it lawfully and respectfully.</p><h2>Uploaded wallpapers</h2><p>When you upload a wallpaper, you confirm that you own the image or have permission to share it, and you allow Peak Wall to display it publicly on the website.</p><h2>Content rules</h2><p>Wallpapers must be original or free to use. Violent, explicit, offensive, copyrighted-without-permission, or illegal images are strictly prohibited.</p><h2>Reports and removal</h2><p>Visitors can flag any wallpaper using the Report button in the preview viewer. If you are a copyright holder requesting removal, please reach out via the <a href="#/contact-us">Contact Us</a> page.</p><h2>Advertising &amp; No Warranty</h2><p>This site uses Google AdSense to show ads. All wallpapers are provided "as is" for personal use without warranty, and we are not responsible for external links or third-party ad content.</p></div>`;
+}
+
+function uploadPage(){
+  const savedCat=localStorage.getItem(STORAGE_KEY);
+  const uploadCats=["Islamic","Nature","Aesthetic","Minimal","Space","Flowers","Cars","Animals"];
+  const defaultCat=(savedCat&&uploadCats.includes(savedCat))?savedCat:uploadCats[0];
+  return `${pageHero("CONTRIBUTE","Upload Your Wallpaper","Have a wallpaper worth sharing? Add it below and it will appear on the site.")}<div class="form"><div class="msgbox" id="uploadMsg" role="alert"></div><form id="uploadForm" novalidate><div class="field"><label for="pageFile">Choose a wallpaper from your device</label><input id="pageFile" type="file" accept="image/*" required><div id="pageUploadPreview"></div></div><div class="field"><label for="uploaderName">Your name (optional)</label><input id="uploaderName" type="text" placeholder="Anonymous" maxlength="40"></div><div class="field"><label for="uploadCategory">Category</label><select id="uploadCategory">${uploadCats.map(c=>`<option value="${c}" ${c===defaultCat?"selected":""}>${c}</option>`).join("")}</select></div><label class="checkrow"><input type="checkbox" id="termsAgree"><span>I confirm I own this wallpaper or have permission to share it, and it follows the <a href="#/terms-conditions">Content Rules</a>.</span></label><button type="submit" class="primary" id="pageUpload">Upload Wallpaper</button><p class="hint" style="margin-top:10px;">Your wallpaper will be visible to everyone on this site (max 15 MB image).</p></form></div>`;
+}
+
+function contactPage(){
+  return `${pageHero("GET IN TOUCH","Contact Us","Questions, feedback, or a request to remove a wallpaper? Send us an email or message below.")}<div class="form"><p class="hint">Direct Email:</p><a href="mailto:azizme12345@gmail.com" class="contactemail">azizme12345@gmail.com</a><p class="hint">Please include the wallpaper title and the reason in your message. We read every message and will reply as soon as we can.</p><form id="contactForm" style="margin-top:20px;"><div class="field"><label for="cName">Your name</label><input id="cName" required placeholder="Your name"></div><div class="field"><label for="cEmail">Email address</label><input id="cEmail" type="email" required placeholder="you@example.com"></div><div class="field"><label for="cMsg">Message</label><textarea id="cMsg" required placeholder="Write your message..."></textarea></div><button type="submit" class="primary" id="contactSend">Send message</button><div class="msgbox" id="contactMsg" style="margin-top:14px;"></div></form></div>`;
+}
+
+function render(){
+  const path=decodeURIComponent(location.hash.replace(/^#\/?/,""))||"home";
+  route=path;
+  const cat=categories.find(c=>c.slug===path);
+  if(path==="home") app.innerHTML=homePage();
+  else if(path==="explore") app.innerHTML=galleryPage("Explore Wallpapers","Discover wallpapers across all collections.",path,"EXPLORE",true);
+  else if(path==="wallpapers") app.innerHTML=galleryPage("All Wallpapers","Browse the complete Peak Wall wallpaper collection.",path,"WALLPAPERS",true);
+  else if(path==="popular-wallpapers") app.innerHTML=galleryPage("Popular Wallpapers","Explore featured and trending wallpapers across the collection.",path,"POPULAR",false);
+  else if(path==="latest-wallpapers") app.innerHTML=galleryPage("Latest Wallpapers","Discover the newest uploads and latest additions to Peak Wall.",path,"LATEST",false);
+  else if(path==="upload-wallpaper") app.innerHTML=uploadPage();
+  else if(path==="about-us") app.innerHTML=aboutPage();
+  else if(path==="contact-us") app.innerHTML=contactPage();
+  else if(path==="privacy-policy") app.innerHTML=privacyPage();
+  else if(path==="terms-conditions") app.innerHTML=termsPage();
+  else if(cat) app.innerHTML=categoryPage(cat);
+  else app.innerHTML=pageHero("PEAK WALL","Page not found","The page you are looking for could not be found.")+`<a class="textlink" href="#/home">Return home →</a>`;
+  document.querySelectorAll("#mainnav a").forEach(a=>a.classList.toggle("active",a.dataset.route===path));
+  bindPage();
+  window.scrollTo({top:0,behavior:"instant"});
+}
+
+function bindPage(){
+  const si=document.getElementById("searchInput");
+  if(si){
+    si.addEventListener("input",()=>{query=si.value;filterCurrent()});
+    document.getElementById("searchBtn").onclick=()=>{query=si.value;filterCurrent()};
+  }
+  document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{query=b.dataset.q;render()});
+  document.querySelectorAll(".chip[data-cat]").forEach(b=>b.onclick=()=>{
+    categoryFilter=b.dataset.cat;
+    document.querySelectorAll(".chip[data-cat]").forEach(x=>x.classList.toggle("active",x.dataset.cat===categoryFilter));
+    filterCurrent();
+  });
+  const lm=document.getElementById("loadMore");
+  if(lm) lm.onclick=()=>{visible+=8;filterCurrent()};
+
+  // Full Upload Page Logic (Supabase Storage + DB + Validation)
+  const uploadForm=document.getElementById("uploadForm");
+  if(uploadForm){
+    const pf=document.getElementById("pageFile");
+    const uploadCatSel=document.getElementById("uploadCategory");
+    const uploadMsg=document.getElementById("uploadMsg");
+    const submitBtn=document.getElementById("pageUpload");
+    const previewDiv=document.getElementById("pageUploadPreview");
+    const showUploadMsg=(text,isError)=>{
+      uploadMsg.className="msgbox "+(isError?"error":"success");
+      if(isError){
+        uploadMsg.textContent=text;
+      }else{
+        uploadMsg.innerHTML=`Wallpaper uploaded! <a href="#/home">View wallpapers →</a>`;
       }
-    }
+    };
+    uploadCatSel.addEventListener("change",()=>{
+      localStorage.setItem(STORAGE_KEY,uploadCatSel.value);
+    });
+    pf.addEventListener("change",()=>{
+      uploadMsg.className="msgbox";
+      uploadMsg.textContent="";
+      if(selectedFileObjectUrl){URL.revokeObjectURL(selectedFileObjectUrl);selectedFileObjectUrl=null}
+      previewDiv.innerHTML="";
+      const file=pf.files&&pf.files[0];
+      if(!file) return;
+      if(!file.type.startsWith("image/")){
+        showUploadMsg("Please select a valid image file (JPEG, PNG, or WEBP).",true);
+        pf.value="";
+        return;
+      }
+      if(file.size>15*1024*1024){
+        showUploadMsg("Image file size exceeds the 15 MB limit. Please choose a smaller image.",true);
+        pf.value="";
+        return;
+      }
+      selectedFileObjectUrl=URL.createObjectURL(file);
+      const im=document.createElement("img");
+      im.src=selectedFileObjectUrl;
+      im.alt="Selected wallpaper preview";
+      im.style="max-width:100%;max-height:240px;margin-top:12px;border-radius:12px;display:block";
+      previewDiv.appendChild(im);
+    });
+    uploadForm.addEventListener("submit",async(e)=>{
+      e.preventDefault();
+      uploadMsg.className="msgbox";
+      const file=pf.files&&pf.files[0];
+      if(!file){showUploadMsg("Please select an image file to upload.",true);return}
+      if(!file.type.startsWith("image/")){showUploadMsg("Please select a valid image file.",true);return}
+      if(file.size>15*1024*1024){showUploadMsg("Image file size exceeds the 15 MB limit.",true);return}
+      const termsAgree=document.getElementById("termsAgree");
+      if(!termsAgree.checked){showUploadMsg("Please confirm you own this wallpaper or have permission to share it.",true);return}
 
-    function renderSections() {
-      sectionsContainer.innerHTML = "";
+      const rawName=document.getElementById("uploaderName").value.trim();
+      const uploaderName=rawName?rawName:"Anonymous";
+      const chosenCategory=uploadCatSel.value;
+      const title="Uploaded by "+uploaderName;
 
-      const categoriesToShow = activeCategory === "All"
-        ? CATEGORIES
-        : CATEGORIES.filter(c => c === activeCategory);
-
-      categoriesToShow.forEach(category => {
-        const section = document.createElement("section");
-        section.className = "category-section";
-        section.id = "cat-" + category.toLowerCase();
-
-        const heading = document.createElement("h2");
-        heading.className = "category-heading";
-        heading.textContent = category;
-
-        const underline = document.createElement("div");
-        underline.className = "category-underline";
-
-        section.appendChild(heading);
-        section.appendChild(underline);
-
-        const catItems = allWallpapers.filter(item => item.category === category);
-
-        if (catItems.length === 0) {
-          const empty = document.createElement("p");
-          empty.className = "empty-category";
-          empty.textContent = "No wallpapers yet in this category.";
-          section.appendChild(empty);
-        } else {
-          const grid = document.createElement("div");
-          grid.className = "wallpaper-grid";
-
-          const visibleCount = categoryCounts[category] || PAGE_SIZE;
-          const visibleItems = catItems.slice(0, visibleCount);
-
-          visibleItems.forEach((wallpaper, idx) => {
-            const card = document.createElement("article");
-            card.className = "wallpaper-card";
-            card.tabIndex = 0;
-            card.setAttribute("role", "button");
-            card.setAttribute("aria-label", "View " + wallpaper.title);
-
-            const spinner = document.createElement("div");
-            spinner.className = "card-spinner";
-            spinner.setAttribute("aria-hidden", "true");
-
-            const img = document.createElement("img");
-            img.src = wallpaper.image;
-            img.alt = wallpaper.title;
-            img.loading = "lazy";
-            img.decoding = "async";
-            img.onload = function() {
-              card.classList.add("loaded");
-            };
-            img.onerror = function() {
-              card.style.display = "none";
-            };
-            if (img.complete && img.naturalWidth > 0) {
-              card.classList.add("loaded");
-            }
-
-            card.appendChild(spinner);
-            card.appendChild(img);
-            card.addEventListener("click", () => openPreview(catItems, idx));
-            card.addEventListener("keydown", (e) => {
-              if (e.key === "Enter" || e.key === " ") {
-                e.preventDefault();
-                openPreview(catItems, idx);
-              }
-            });
-
-            grid.appendChild(card);
-          });
-
-          section.appendChild(grid);
-
-          if (catItems.length > visibleCount) {
-            const showMoreWrap = document.createElement("div");
-            showMoreWrap.className = "show-more-wrap";
-
-            const showMoreBtn = document.createElement("button");
-            showMoreBtn.className = "show-more-btn";
-            showMoreBtn.textContent = "Show more";
-            showMoreBtn.addEventListener("click", () => {
-              categoryCounts[category] += PAGE_SIZE;
-              renderSections();
-            });
-
-            showMoreWrap.appendChild(showMoreBtn);
-            section.appendChild(showMoreWrap);
+      submitBtn.disabled=true;
+      submitBtn.textContent="Uploading...";
+      let publicUrl="";
+      try{
+        if(!supabaseClient) throw new Error("Wallpaper service unavailable");
+        const fileExt=file.name.split('.').pop()||'jpg';
+        const fileName=`${Date.now()}-${Math.floor(Math.random()*1000000)}.${fileExt}`;
+        try{
+          const {error:uploadErrorObj}=await supabaseClient.storage
+            .from("wallpapers")
+            .upload(fileName,file,{cacheControl:'3600',upsert:true,contentType:file.type});
+          if(!uploadErrorObj){
+            const {data:publicUrlData}=supabaseClient.storage.from("wallpapers").getPublicUrl(fileName);
+            publicUrl=publicUrlData.publicUrl;
           }
+        }catch(storageErr){
+          console.warn("Storage upload error:",storageErr);
         }
+        if(!publicUrl) throw new Error("Image storage failed");
 
-        sectionsContainer.appendChild(section);
-      });
-    }
+        const {error:insertError}=await supabaseClient
+          .from('wallpapers')
+          .insert([{title:title,category:chosenCategory,image_url:publicUrl,uploaded_by:uploaderName}]);
+        if(insertError) throw insertError;
 
-    // =========================================================================
-    // 4. PREVIEW OVERLAY, NAVIGATION & SWIPE
-    // =========================================================================
-    const previewOverlay = document.getElementById("preview-overlay");
-    const previewImage = document.getElementById("preview-image");
-    const previewCategory = document.getElementById("preview-category");
-    const previewTitle = document.getElementById("preview-title");
-    const previewCloseBtn = document.getElementById("close-preview");
-    const previewPrevBtn = document.getElementById("preview-prev");
-    const previewNextBtn = document.getElementById("preview-next");
-    const previewDownloadBtn = document.getElementById("preview-download");
-    const previewReportBtn = document.getElementById("preview-report");
-    const reportModal = document.getElementById("report-modal");
-    const reportCancelBtn = document.getElementById("report-cancel");
-    const toast = document.getElementById("toast");
-
-    function showToast(message) {
-      toast.textContent = message;
-      toast.classList.add("show");
-      setTimeout(() => {
-        toast.classList.remove("show");
-      }, 3000);
-    }
-
-    function openPreview(list, index) {
-      previewList = list;
-      previewIndex = index;
-      updatePreviewContent();
-      previewOverlay.classList.add("show");
-      document.body.style.overflow = "hidden";
-      reportModal.classList.remove("show");
-    }
-
-    function updatePreviewContent() {
-      if (previewIndex < 0 || previewIndex >= previewList.length) return;
-      const current = previewList[previewIndex];
-      previewImage.src = current.image;
-      previewImage.alt = current.title;
-      previewCategory.textContent = current.category;
-      previewTitle.textContent = current.title;
-    }
-
-    function closePreview() {
-      previewOverlay.classList.remove("show");
-      reportModal.classList.remove("show");
-      document.body.style.overflow = "";
-    }
-
-    function navigatePreview(direction) {
-      if (!previewList.length) return;
-      previewIndex = (previewIndex + direction + previewList.length) % previewList.length;
-      updatePreviewContent();
-      reportModal.classList.remove("show");
-    }
-
-    previewCloseBtn.addEventListener("click", closePreview);
-    previewPrevBtn.addEventListener("click", () => navigatePreview(-1));
-    previewNextBtn.addEventListener("click", () => navigatePreview(1));
-
-    previewOverlay.addEventListener("click", (e) => {
-      if (e.target === previewOverlay) {
-        closePreview();
+        uploadForm.reset();
+        uploadCatSel.value=chosenCategory;
+        previewDiv.innerHTML="";
+        if(selectedFileObjectUrl){URL.revokeObjectURL(selectedFileObjectUrl);selectedFileObjectUrl=null}
+        showUploadMsg("success",false);
+        loadWallpapers();
+      }catch(err){
+        console.warn("Upload error:",err&&err.message?err.message:err);
+        showUploadMsg("Failed to upload wallpaper. Please check your connection and try again.",true);
+      }finally{
+        submitBtn.disabled=false;
+        submitBtn.textContent="Upload Wallpaper";
       }
     });
+  }
 
-    document.addEventListener("keydown", (e) => {
-      if (!previewOverlay.classList.contains("show")) return;
-      if (e.key === "Escape") {
-        if (reportModal.classList.contains("show")) {
-          reportModal.classList.remove("show");
-        } else {
-          closePreview();
-        }
-      } else if (e.key === "ArrowLeft") {
-        navigatePreview(-1);
-      } else if (e.key === "ArrowRight") {
-        navigatePreview(1);
+  // Contact Form
+  const contactForm=document.getElementById("contactForm");
+  if(contactForm){
+    contactForm.addEventListener("submit",(e)=>{
+      e.preventDefault();
+      const name=document.getElementById("cName").value.trim();
+      const email=document.getElementById("cEmail").value.trim();
+      const msg=document.getElementById("cMsg").value.trim();
+      const box=document.getElementById("contactMsg");
+      const subject=encodeURIComponent("Peak Wall Contact from "+name);
+      const body=encodeURIComponent("Name: "+name+"\nEmail: "+email+"\n\n"+msg);
+      box.className="msgbox success";
+      box.innerHTML=`Message prepared! <a href="mailto:azizme12345@gmail.com?subject=${subject}&body=${body}">Open in your email app →</a>`;
+    });
+  }
+}
+
+function filterCurrent(){
+  const list=getFilteredList(route);
+  currentViewList=list;
+  const grid=document.querySelector(".grid");
+  if(grid) grid.innerHTML=list.slice(0,visible).map(p=>wallCard(p)).join("");
+  const empty=document.getElementById("empty");
+  if(empty){
+    empty.style.display=list.length?"none":"block";
+    empty.textContent=list.length?"":"No wallpapers found. Try another search.";
+  }
+  const lm=document.getElementById("loadMore");
+  if(lm) lm.style.display=list.length>visible?"inline-block":"none";
+}
+
+app.addEventListener("click",e=>{
+  const f=e.target.closest("[data-fav]");
+  if(f){
+    e.preventDefault();
+    e.stopPropagation();
+    const id=String(f.dataset.fav);
+    saved.has(id)?saved.delete(id):saved.add(id);
+    localStorage.setItem("peakwall-saved",JSON.stringify([...saved]));
+    filterCurrent();
+    return;
+  }
+  const c=e.target.closest("[data-open]");
+  if(c) openPreviewById(String(c.dataset.open));
+});
+
+app.addEventListener("keydown",e=>{
+  const c=e.target.closest("[data-open]");
+  if(c&&(e.key==="Enter"||e.key===" ")){
+    e.preventDefault();
+    openPreviewById(String(c.dataset.open));
+  }
+});
+
+function openPreviewById(id){
+  const list=currentViewList.length?currentViewList:allWallpapers;
+  let idx=list.findIndex(x=>String(x.id)===String(id));
+  if(idx===-1){
+    currentViewList=allWallpapers;
+    idx=allWallpapers.findIndex(x=>String(x.id)===String(id));
+  }
+  if(idx===-1) return;
+  openPreviewAt(idx);
+}
+
+function openPreviewAt(idx){
+  const list=currentViewList.length?currentViewList:allWallpapers;
+  if(!list.length) return;
+  activePhotoIdx=((idx%list.length)+list.length)%list.length;
+  const p=list[activePhotoIdx];
+  document.getElementById("previewImg").src=p.preview;
+  document.getElementById("previewImg").alt=p.title;
+  document.getElementById("previewTitle").textContent=p.title;
+  document.getElementById("previewCategory").textContent=p.category+" wallpaper · Peak Wall";
+  document.getElementById("fullBtn").href=p.full;
+  document.getElementById("reportBox").classList.remove("show");
+  syncTools();
+
+  const rel=allWallpapers.filter(x=>String(x.id)!==String(p.id)&&x.category===p.category).slice(0,4);
+  if(rel.length<4){
+    allWallpapers.forEach(x=>{
+      if(String(x.id)!==String(p.id)&&!rel.some(r=>String(r.id)===String(x.id))&&rel.length<4) rel.push(x);
+    });
+  }
+  document.getElementById("related").innerHTML=rel.map(o=>`<img referrerpolicy="no-referrer" src="${escapeHtml(o.thumb)}" alt="${escapeHtml(o.title)}" data-related="${escapeHtml(String(o.id))}">`).join("");
+  document.getElementById("preview").classList.add("show");
+  document.body.style.overflow="hidden";
+}
+
+function closePreviewModal(){
+  document.getElementById("preview").classList.remove("show");
+  document.getElementById("reportBox").classList.remove("show");
+  document.body.style.overflow="";
+}
+
+function syncTools(){
+  const p=(currentViewList.length?currentViewList:allWallpapers)[activePhotoIdx];
+  if(!p) return;
+  const sid=String(p.id);
+  const l=document.getElementById("likeBtn"),f=document.getElementById("favBtn");
+  l.textContent=liked.has(sid)?"♥ Liked":"♡ Like";
+  l.classList.toggle("active",liked.has(sid));
+  f.textContent=saved.has(sid)?"♥ Saved":"♡ Favorite";
+  f.classList.toggle("active",saved.has(sid));
+}
+
+document.getElementById("prevPreview").onclick=(e)=>{e.stopPropagation();openPreviewAt(activePhotoIdx-1)};
+document.getElementById("nextPreview").onclick=(e)=>{e.stopPropagation();openPreviewAt(activePhotoIdx+1)};
+
+document.getElementById("likeBtn").onclick=()=>{
+  const p=(currentViewList.length?currentViewList:allWallpapers)[activePhotoIdx];
+  if(!p) return;
+  const sid=String(p.id);
+  liked.has(sid)?liked.delete(sid):liked.add(sid);
+  localStorage.setItem("peakwall-liked",JSON.stringify([...liked]));
+  syncTools();
+};
+
+document.getElementById("favBtn").onclick=()=>{
+  const p=(currentViewList.length?currentViewList:allWallpapers)[activePhotoIdx];
+  if(!p) return;
+  const sid=String(p.id);
+  saved.has(sid)?saved.delete(sid):saved.add(sid);
+  localStorage.setItem("peakwall-saved",JSON.stringify([...saved]));
+  syncTools();
+  filterCurrent();
+};
+
+document.getElementById("downloadBtn").onclick=async()=>{
+  const p=(currentViewList.length?currentViewList:allWallpapers)[activePhotoIdx];
+  if(!p) return;
+  const cleanName=(p.title||"wallpaper").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"wallpaper";
+  try{
+    const response=await fetch(p.full,{mode:"cors"});
+    if(!response.ok) throw new Error("Download failed");
+    const blob=await response.blob();
+    let ext="jpg";
+    if(blob.type.includes("png")) ext="png";
+    else if(blob.type.includes("webp")) ext="webp";
+    const blobUrl=URL.createObjectURL(blob);
+    const link=document.createElement("a");
+    link.href=blobUrl;
+    link.download=`${cleanName}.${ext}`;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(()=>URL.revokeObjectURL(blobUrl),30000);
+    showToast("Downloading wallpaper...");
+  }catch(err){
+    const fallback=document.createElement("a");
+    fallback.href=p.full;
+    fallback.target="_blank";
+    fallback.rel="noopener noreferrer";
+    fallback.click();
+  }
+};
+
+document.getElementById("shareBtn").onclick=async()=>{
+  const p=(currentViewList.length?currentViewList:allWallpapers)[activePhotoIdx];
+  if(!p) return;
+  const catSlug=p.category.toLowerCase()+"-wallpapers";
+  const u=location.href.split("#")[0]+"#/"+catSlug;
+  try{
+    if(navigator.share){
+      await navigator.share({title:p.title+" — Peak Wall",text:"Check out this wallpaper on Peak Wall",url:u});
+    }else if(navigator.clipboard&&navigator.clipboard.writeText){
+      await navigator.clipboard.writeText(u);
+      showToast("Wallpaper link copied.");
+    }else{
+      showToast("Share link ready: "+u);
+    }
+  }catch(e){}
+};
+
+document.getElementById("reportBtn").onclick=()=>{
+  document.getElementById("reportBox").classList.toggle("show");
+};
+document.getElementById("reportCancel").onclick=()=>{
+  document.getElementById("reportBox").classList.remove("show");
+};
+
+document.querySelectorAll(".reportopt[data-reason]").forEach(btn=>{
+  btn.addEventListener("click",async()=>{
+    const reason=btn.getAttribute("data-reason");
+    const p=(currentViewList.length?currentViewList:allWallpapers)[activePhotoIdx];
+    if(!p) return;
+    try{
+      if(p.isSupabase&&supabaseClient){
+        const {error}=await supabaseClient
+          .from('reports')
+          .insert([{wallpaper_id:p.rawId||p.id,reason:reason}]);
+        if(error) throw error;
       }
-    });
+      document.getElementById("reportBox").classList.remove("show");
+      showToast("Thank you, your report was sent.");
+    }catch(err){
+      console.warn("Report error:",err&&err.message?err.message:err);
+      showToast("Failed to send report. Please try again.");
+    }
+  });
+});
 
-    let touchStartX = 0;
-    let touchStartY = 0;
+document.getElementById("related").onclick=e=>{
+  const im=e.target.closest("[data-related]");
+  if(im) openPreviewById(im.dataset.related);
+};
 
-    previewOverlay.addEventListener("touchstart", (e) => {
-      if (!e.changedTouches || !e.changedTouches[0]) return;
-      touchStartX = e.changedTouches[0].screenX;
-      touchStartY = e.changedTouches[0].screenY;
-    }, { passive: true });
+document.getElementById("closePreview").onclick=closePreviewModal;
+document.getElementById("preview").onclick=e=>{if(e.target.id==="preview") closePreviewModal()};
 
-    previewOverlay.addEventListener("touchend", (e) => {
-      if (!e.changedTouches || !e.changedTouches[0]) return;
-      const diffX = e.changedTouches[0].screenX - touchStartX;
-      const diffY = e.changedTouches[0].screenY - touchStartY;
+document.addEventListener("keydown",e=>{
+  if(!document.getElementById("preview").classList.contains("show")) return;
+  if(e.key==="Escape"){
+    if(document.getElementById("reportBox").classList.contains("show")) document.getElementById("reportBox").classList.remove("show");
+    else closePreviewModal();
+  }else if(e.key==="ArrowLeft") openPreviewAt(activePhotoIdx-1);
+  else if(e.key==="ArrowRight") openPreviewAt(activePhotoIdx+1);
+});
 
-      if (Math.abs(diffX) > 50 && Math.abs(diffX) > Math.abs(diffY)) {
-        if (diffX < 0) {
-          navigatePreview(1);
-        } else {
-          navigatePreview(-1);
-        }
-      }
-    }, { passive: true });
+let touchStartX=0,touchStartY=0;
+document.getElementById("preview").addEventListener("touchstart",e=>{
+  if(!e.changedTouches||!e.changedTouches[0]) return;
+  touchStartX=e.changedTouches[0].screenX;
+  touchStartY=e.changedTouches[0].screenY;
+},{passive:true});
+document.getElementById("preview").addEventListener("touchend",e=>{
+  if(!e.changedTouches||!e.changedTouches[0]) return;
+  const diffX=e.changedTouches[0].screenX-touchStartX;
+  const diffY=e.changedTouches[0].screenY-touchStartY;
+  if(Math.abs(diffX)>50&&Math.abs(diffX)>Math.abs(diffY)){
+    openPreviewAt(diffX<0?activePhotoIdx+1:activePhotoIdx-1);
+  }
+},{passive:true});
 
-    // =========================================================================
-    // 5. DOWNLOAD & REPORT
-    // =========================================================================
-    previewDownloadBtn.addEventListener("click", async () => {
-      const current = previewList[previewIndex];
-      if (!current) return;
+function applyTheme(dark){
+  document.body.classList.toggle("dark",dark);
+  document.getElementById("themeBtn").textContent=dark?"☀":"☾";
+  const meta=document.getElementById("themeMeta");
+  if(meta) meta.setAttribute("content",dark?"#101214":"#ffffff");
+}
+document.getElementById("themeBtn").onclick=()=>{
+  const next=!document.body.classList.contains("dark");
+  applyTheme(next);
+  localStorage.setItem("peakwall-dark",next?"1":"0");
+};
+if(localStorage.getItem("peakwall-dark")==="1") applyTheme(true);
 
-      const rawTitle = current.title || "wallpaper";
-      const cleanName = rawTitle.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "wallpaper";
+document.getElementById("menuBtn").onclick=()=>{
+  const n=document.getElementById("mainnav");
+  const shown=n.style.display==="flex";
+  n.style.display=shown?"none":"flex";
+  if(!shown){
+    n.style.position="absolute";
+    n.style.top="62px";
+    n.style.left="0";
+    n.style.right="0";
+    n.style.padding="16px";
+    n.style.background="var(--panel)";
+    n.style.borderBottom="1px solid var(--line)";
+    n.style.flexWrap="wrap";
+    n.style.zIndex="40";
+  }
+};
+document.getElementById("mainnav").addEventListener("click",()=>{
+  if(window.innerWidth<=760) document.getElementById("mainnav").style.display="none";
+});
 
-      try {
-        const response = await fetch(current.image, { mode: "cors" });
-        if (!response.ok) throw new Error("Image fetch failed");
-        const blob = await response.blob();
+document.getElementById("closeUpload").onclick=()=>document.getElementById("uploadOverlay").classList.remove("show");
+document.getElementById("fileInput").onchange=e=>{
+  const f=e.target.files[0];
+  if(!f) return;
+  const im=document.createElement("img");
+  im.src=URL.createObjectURL(f);
+  im.style="width:100%;max-height:220px;object-fit:contain;border-radius:10px";
+  document.getElementById("uploadPreview").replaceChildren(im);
+};
 
-        let ext = "jpg";
-        if (blob.type.includes("png")) ext = "png";
-        else if (blob.type.includes("webp")) ext = "webp";
-        else if (blob.type.includes("jpeg") || blob.type.includes("jpg")) ext = "jpg";
-
-        const blobUrl = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = blobUrl;
-        link.download = `${cleanName}.${ext}`;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        setTimeout(() => URL.revokeObjectURL(blobUrl), 30000);
-      } catch (err) {
-        window.open(current.image, "_blank", "noopener,noreferrer");
-      }
-    });
-
-    previewReportBtn.addEventListener("click", () => {
-      reportModal.classList.add("show");
-    });
-
-    reportCancelBtn.addEventListener("click", () => {
-      reportModal.classList.remove("show");
-    });
-
-    document.querySelectorAll(".report-option-btn").forEach(btn => {
-      btn.addEventListener("click", async () => {
-        const reason = btn.getAttribute("data-reason");
-        const current = previewList[previewIndex];
-        if (!current) return;
-
-        try {
-          const { error } = await supabaseClient
-            .from('reports')
-            .insert([{
-              wallpaper_id: current.id,
-              reason: reason
-            }]);
-
-          if (error) throw error;
-
-          reportModal.classList.remove("show");
-          showToast("Thank you, your report was sent.");
-        } catch (err) {
-          console.error("Report error:", err);
-          showToast("Failed to send report. Please try again.");
-        }
-      });
-    });
-
-    // =========================================================================
-    // 6. INITIALIZE
-    // =========================================================================
-    loadWallpapers();
-  </script>
+window.addEventListener("hashchange",render);
+render();
+loadWallpapers();
+</script>
 </body>
 </html>

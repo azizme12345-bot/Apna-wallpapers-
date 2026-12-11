@@ -1,0 +1,2048 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PeekWalla — Curated 4K Wallpapers & Editorial Photography Magazine</title>
+  <meta name="description" content="Explore free 4K Ultra HD wallpapers and high-resolution editorial photography for desktop, iPhone, and Android on PeekWalla. Discover curated nature, cars, architecture, flowers, and space collections." />
+  <meta name="keywords" content="4K wallpapers, free HD wallpapers, photography magazine, desktop backgrounds, mobile wallpapers, PeekWalla, nature photos, car wallpapers" />
+  <meta property="og:title" content="PeekWalla — Curated 4K Wallpapers & Editorial Photography" />
+  <meta property="og:description" content="Free high-resolution 4K wallpapers and curated photography collections ready for desktop and mobile screens." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #faf9f6;
+      --bg-surface: #ffffff;
+      --bg-secondary: #f2efe9;
+      --bg-card: #ece8df;
+      --text-primary: #141413;
+      --text-secondary: #57534e;
+      --text-muted: #78716c;
+      --border-color: #e6e1d6;
+      --accent: #1d4ed8;
+      --accent-hover: #1e40af;
+      --accent-soft: rgba(29, 78, 216, 0.08);
+      --pill-bg: #efece4;
+      --pill-active-bg: #141413;
+      --pill-active-text: #faf9f6;
+      --card-shadow: 0 8px 24px -8px rgba(20, 20, 19, 0.08), 0 2px 6px -1px rgba(20, 20, 19, 0.04);
+      --card-shadow-hover: 0 20px 36px -12px rgba(20, 20, 19, 0.14), 0 4px 12px -2px rgba(20, 20, 19, 0.06);
+      --search-shadow: 0 18px 40px -12px rgba(20, 20, 19, 0.12), 0 4px 12px -2px rgba(20, 20, 19, 0.05);
+      --ad-bg: #f5f2eb;
+      --ad-border: #ddd6c7;
+    }
+
+    [data-theme="dark"] {
+      --bg-primary: #0b0b0c;
+      --bg-surface: #141416;
+      --bg-secondary: #1b1b1e;
+      --bg-card: #1f1f23;
+      --text-primary: #f5f4f0;
+      --text-secondary: #a8a29e;
+      --text-muted: #78716c;
+      --border-color: #27272a;
+      --accent: #3b82f6;
+      --accent-hover: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --pill-bg: #1c1c20;
+      --pill-active-bg: #f5f4f0;
+      --pill-active-text: #0b0b0c;
+      --card-shadow: 0 10px 28px -8px rgba(0, 0, 0, 0.45), 0 2px 6px -1px rgba(0, 0, 0, 0.3);
+      --card-shadow-hover: 0 22px 42px -10px rgba(0, 0, 0, 0.65), 0 6px 14px -2px rgba(0, 0, 0, 0.4);
+      --search-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.65), 0 4px 12px -2px rgba(0, 0, 0, 0.4);
+      --ad-bg: #131315;
+      --ad-border: #2c2c31;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: 1.6;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      -webkit-font-smoothing: antialiased;
+      font-size: 15px;
+    }
+
+    h1, h2, .editorial-serif {
+      font-family: 'Playfair Display', Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+
+    h3, h4, .brand-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* 3-Zone Editorial Top Bar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: color-mix(in srgb, var(--bg-primary) 90%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .navbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 32px;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.35rem;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background-color: var(--text-primary);
+      color: var(--bg-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .nav-links a {
+      white-space: nowrap;
+      flex-shrink: 0;
+      padding: 4px 0;
+      border-bottom: 1.5px solid transparent;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+      border-bottom-color: var(--text-primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--text-secondary);
+    }
+
+    .btn-primary {
+      height: 40px;
+      padding: 0 20px;
+      border-radius: 10px;
+      border: none;
+      background-color: var(--text-primary);
+      color: var(--bg-primary);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.88;
+    }
+
+    .btn-outline {
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: border-color 0.18s ease;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--text-primary);
+    }
+
+    /* Editorial Magazine Hero */
+    .hero {
+      padding: 84px 0 64px;
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .hero-kicker {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5.2vw, 4.25rem);
+      font-weight: 600;
+      line-height: 1.08;
+      max-width: 820px;
+      margin: 0 auto 20px;
+      text-wrap: balance;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      font-weight: 500;
+      color: var(--accent);
+    }
+
+    .hero-lead {
+      font-size: 1.08rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto 40px;
+      line-height: 1.65;
+    }
+
+    /* Prominent Unsplash/Pexels-Style Hero Search Box */
+    .hero-search-wrap {
+      max-width: 780px;
+      margin: 0 auto 24px;
+    }
+
+    .hero-search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      box-shadow: var(--search-shadow);
+      padding: 6px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .hero-search-box:focus-within {
+      border-color: var(--accent);
+    }
+
+    .hero-search-icon {
+      position: absolute;
+      left: 22px;
+      color: var(--text-muted);
+      pointer-events: none;
+      display: flex;
+    }
+
+    .hero-search-box input {
+      width: 100%;
+      height: 54px;
+      border: none;
+      background: transparent;
+      color: var(--text-primary);
+      padding: 0 16px 0 54px;
+      font-size: 1.02rem;
+      font-family: inherit;
+    }
+
+    .hero-search-box input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .hero-search-box input:focus {
+      outline: none;
+    }
+
+    .hero-clear-btn {
+      display: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: none;
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      cursor: pointer;
+      margin-right: 8px;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-clear-btn.visible {
+      display: inline-flex;
+    }
+
+    .hero-search-btn {
+      height: 52px;
+      padding: 0 28px;
+      border-radius: 12px;
+      border: none;
+      background-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background-color 0.18s ease;
+    }
+
+    .hero-search-btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .trending-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .trending-links button {
+      background: none;
+      border: none;
+      color: var(--text-secondary);
+      font-size: inherit;
+      cursor: pointer;
+      padding: 2px 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .trending-links button:hover {
+      color: var(--text-primary);
+      border-bottom-color: var(--text-primary);
+    }
+
+    /* Google AdSense Placeholder Sections */
+    .ad-section {
+      padding: 28px 0;
+    }
+
+    .ad-slot {
+      background-color: var(--ad-bg);
+      border: 1px dashed var(--ad-border);
+      border-radius: 14px;
+      min-height: 108px;
+      padding: 20px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+    }
+
+    .ad-slot--tall {
+      min-height: 132px;
+    }
+
+    .ad-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .ad-hint {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* Section Headers */
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 36px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.75rem, 3vw, 2.4rem);
+      font-weight: 600;
+      line-height: 1.15;
+    }
+
+    .section-sub {
+      color: var(--text-secondary);
+      max-width: 440px;
+      font-size: 0.94rem;
+    }
+
+    /* SEO Featured Categories Section */
+    .featured-categories {
+      padding: 56px 0 40px;
+    }
+
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+    }
+
+    .category-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    .category-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    .category-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(135deg, var(--bg-card), var(--bg-secondary));
+      overflow: hidden;
+      position: relative;
+    }
+
+    .category-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .category-card:hover .category-thumb img {
+      transform: scale(1.04);
+    }
+
+    .category-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .category-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .category-body h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .category-body p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .category-cta {
+      margin-top: auto;
+      padding-top: 8px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Gallery Toolbar & Filter Controls */
+    .gallery-section {
+      padding: 40px 0 24px;
+    }
+
+    .filter-strip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 18px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .filter-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-btn {
+      height: 38px;
+      padding: 0 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+
+    .cat-btn:hover {
+      color: var(--text-primary);
+      border-color: var(--text-secondary);
+    }
+
+    .cat-btn.active {
+      background-color: var(--pill-active-bg);
+      color: var(--pill-active-text);
+      border-color: var(--pill-active-bg);
+      font-weight: 600;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .result-count {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .reset-filter-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: none;
+    }
+
+    .reset-filter-btn.visible {
+      display: inline-block;
+    }
+
+    .toolbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .segmented-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background-color: var(--bg-secondary);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+    }
+
+    .tab-btn {
+      height: 32px;
+      padding: 0 14px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .tab-btn.active {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Premium Masonry Grid */
+    .masonry-grid {
+      column-count: 3;
+      column-gap: 28px;
+    }
+
+    .photo-card {
+      break-inside: avoid;
+      margin-bottom: 28px;
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      background-color: var(--bg-surface);
+      box-shadow: var(--card-shadow);
+      cursor: zoom-in;
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    .photo-frame {
+      position: relative;
+      width: 100%;
+      background: linear-gradient(135deg, var(--bg-card), var(--bg-secondary));
+      overflow: hidden;
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.03);
+    }
+
+    .photo-fallback {
+      padding: 48px 20px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .card-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10, 10, 11, 0.82) 0%, rgba(10, 10, 11, 0.32) 45%, rgba(10, 10, 11, 0) 100%);
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 20px;
+      z-index: 2;
+    }
+
+    .photo-card:hover .card-overlay,
+    .photo-card:focus-within .card-overlay {
+      opacity: 1;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      color: #ffffff;
+    }
+
+    .photo-meta {
+      min-width: 0;
+    }
+
+    .photo-title {
+      display: block;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #ffffff;
+      line-height: 1.35;
+      margin-bottom: 4px;
+    }
+
+    .photo-sub {
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.82);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: none;
+      background: rgba(255, 255, 255, 0.94);
+      color: #141413;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: #ffffff;
+      transform: scale(1.04);
+    }
+
+    .icon-btn.liked {
+      color: #dc2626;
+    }
+
+    .download-btn {
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: none;
+      background: #ffffff;
+      color: #141413;
+      font-size: 0.84rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease;
+    }
+
+    .download-btn:hover {
+      background: #f2efe9;
+    }
+
+    /* Mobile always-visible caption bar (hidden on desktop) */
+    .mobile-card-bar {
+      display: none;
+      padding: 14px 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background-color: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+    }
+
+    .mobile-card-bar .photo-title {
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      margin-bottom: 2px;
+    }
+
+    .mobile-card-bar .photo-sub {
+      color: var(--text-muted);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 64px 24px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+    }
+
+    .empty-state p {
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .load-more-wrap {
+      text-align: center;
+      padding: 40px 0 32px;
+    }
+
+    .load-more-btn {
+      height: 46px;
+      padding: 0 32px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--card-shadow);
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .load-more-btn:hover {
+      border-color: var(--text-primary);
+      transform: translateY(-1px);
+    }
+
+    /* Editorial SEO Section */
+    .seo-section {
+      padding: 64px 0;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      margin-top: 24px;
+    }
+
+    .seo-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .seo-text h2 {
+      font-size: 1.9rem;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+
+    .seo-text p {
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+      max-width: 65ch;
+      line-height: 1.7;
+    }
+
+    .popular-searches h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .seo-links-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .seo-links-grid button {
+      text-align: left;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-surface);
+      cursor: pointer;
+      transition: color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .seo-links-grid button:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Editorial Contributor CTA */
+    .cta-banner {
+      margin: 48px 0 24px;
+      padding: 56px 32px;
+      border-radius: 20px;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      text-align: center;
+    }
+
+    .cta-banner h2 {
+      font-size: clamp(1.75rem, 3vw, 2.3rem);
+      margin-bottom: 12px;
+    }
+
+    .cta-banner p {
+      color: var(--text-secondary);
+      max-width: 540px;
+      margin: 0 auto 24px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 40px 0;
+      margin-top: 24px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .footer-brand strong {
+      font-size: 1.05rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-links a:hover,
+    .footer-links button:hover {
+      color: var(--text-primary);
+    }
+
+    .footer-links button {
+      background: none;
+      border: none;
+      color: inherit;
+      font-size: inherit;
+      cursor: pointer;
+    }
+
+    /* Lightbox Preview Modal (Full-Screen Mobile Support) */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 10, 12, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-content {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      max-width: 1040px;
+      width: 100%;
+      max-height: 92dvh;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--card-shadow-hover);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      padding: 16px 24px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    .modal-title {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .modal-author {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .modal-body {
+      padding: 24px;
+      text-align: center;
+      background: var(--bg-secondary);
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .modal-body img {
+      max-height: 64dvh;
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 10px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .modal-footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .modal-specs {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Lightweight Contributor / Info Modal */
+    .dialog-card {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      max-width: 480px;
+      width: 100%;
+      border-radius: 18px;
+      padding: 28px;
+      border: 1px solid var(--border-color);
+      box-shadow: var(--card-shadow-hover);
+    }
+
+    .dialog-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 8px;
+    }
+
+    .dialog-card p {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .form-field {
+      margin-bottom: 14px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-secondary);
+    }
+
+    .form-field input,
+    .form-field select {
+      width: 100%;
+      height: 42px;
+      padding: 0 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .submit-feedback {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.88rem;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .submit-feedback.visible {
+      display: block;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .container, .navbar-inner {
+        padding: 0 24px;
+      }
+      .categories-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .masonry-grid {
+        column-count: 2;
+        column-gap: 22px;
+      }
+      .photo-card {
+        margin-bottom: 22px;
+      }
+      .seo-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      /* Full-screen Mobile Lightbox */
+      .modal#previewModal {
+        padding: 0;
+        background: #000000;
+      }
+      .modal#previewModal .modal-content {
+        max-width: 100vw;
+        width: 100vw;
+        height: 100dvh;
+        max-height: 100dvh;
+        border-radius: 0;
+        border: none;
+        background: #0b0b0c;
+        color: #f5f4f0;
+      }
+      .modal#previewModal .modal-header {
+        background: rgba(11, 11, 12, 0.92);
+        border-bottom-color: #242428;
+        padding: 14px 16px;
+      }
+      .modal#previewModal .modal-author {
+        color: #a8a29e;
+      }
+      .modal#previewModal .modal-header .btn-outline {
+        background: #1c1c20;
+        color: #ffffff;
+        border-color: #323238;
+        min-height: 44px;
+        padding: 0 16px;
+      }
+      .modal#previewModal .modal-body {
+        padding: 0;
+        background: #000000;
+      }
+      .modal#previewModal .modal-body img {
+        width: 100%;
+        height: 100%;
+        max-height: calc(100dvh - 148px);
+        object-fit: contain;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .modal#previewModal .modal-footer {
+        background: rgba(11, 11, 12, 0.96);
+        border-top-color: #242428;
+        padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+      }
+      .modal#previewModal .modal-specs {
+        color: #a8a29e;
+        font-size: 0.8rem;
+      }
+      .modal#previewModal .modal-actions {
+        width: 100%;
+      }
+      .modal#previewModal .modal-actions .btn-primary {
+        flex: 1;
+        min-height: 44px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container, .navbar-inner {
+        padding: 0 16px;
+      }
+      .navbar-inner {
+        height: 60px;
+      }
+      .hero {
+        padding: 48px 0 40px;
+      }
+      .hero-lead {
+        font-size: 0.98rem;
+        margin-bottom: 28px;
+      }
+      .hero-search-box {
+        padding: 4px;
+        border-radius: 14px;
+      }
+      .hero-search-box input {
+        height: 48px;
+        font-size: 0.94rem;
+        padding-left: 44px;
+      }
+      .hero-search-icon {
+        left: 14px;
+      }
+      .hero-search-btn {
+        height: 44px;
+        padding: 0 18px;
+        font-size: 0.88rem;
+      }
+      .categories-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+      /* Full-screen Edge-to-Edge Mobile Gallery Display */
+      .gallery-section .container {
+        padding: 0 16px;
+      }
+      .masonry-grid {
+        column-count: 1;
+        margin: 0 -16px;
+      }
+      .photo-card {
+        border-radius: 0;
+        margin-bottom: 20px;
+        box-shadow: none;
+        border-top: 1px solid var(--border-color);
+        border-bottom: 1px solid var(--border-color);
+      }
+      .photo-card:hover {
+        transform: none;
+        box-shadow: none;
+      }
+      .card-overlay {
+        display: none;
+      }
+      .mobile-card-bar {
+        display: flex;
+      }
+      .mobile-card-bar .download-btn {
+        background: var(--text-primary);
+        color: var(--bg-primary);
+        min-height: 40px;
+      }
+      .mobile-card-bar .icon-btn {
+        border: 1px solid var(--border-color);
+        background: var(--bg-primary);
+        color: var(--text-primary);
+        min-width: 40px;
+        min-height: 40px;
+      }
+      .mobile-card-bar .icon-btn.liked {
+        color: #dc2626;
+      }
+      .seo-links-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Clean 3-Zone Editorial Top Bar -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="#" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m8 3 4 8 5-5 5 15H2L8 3z"/>
+          </svg>
+        </span>
+        <span class="brand-name">PeekWalla</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#featured-categories">Categories</a>
+        <a href="#gallery">Explore</a>
+        <a href="#seo-about">4K Guide</a>
+        <a href="#submit-cta">Contribute</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" title="Toggle Dark or Light Mode" aria-label="Toggle Theme">
+          <svg id="moonIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <svg id="sunIcon" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+        </button>
+        <button class="btn-primary" type="button" onclick="openSubmitModal()">Submit Photo</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Editorial Magazine Hero with Prominent Search -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-kicker">Curated Photography &amp; 4K Wallpaper Archive</div>
+      <h1>Timeless <em>wallpapers</em> framed for every modern screen.</h1>
+      <p class="hero-lead">Discover watermark-free Ultra HD photographs and minimalist backdrops curated by visual artists for desktop monitors, iPhone, and Android devices.</p>
+
+      <div class="hero-search-wrap">
+        <div class="hero-search-box" role="search">
+          <span class="hero-search-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+            </svg>
+          </span>
+          <input
+            type="search"
+            id="heroSearchInput"
+            aria-label="Search free high-resolution wallpapers"
+            placeholder="Search 4K landscapes, sports cars, botanicals, architecture..."
+          />
+          <button type="button" id="clearSearchBtn" class="hero-clear-btn" aria-label="Clear search" onclick="clearSearch()">✕</button>
+          <button type="button" class="hero-search-btn" onclick="applySearch()">Search</button>
+        </div>
+      </div>
+
+      <div class="trending-links">
+        <span>Popular:</span>
+        <button type="button" onclick="quickSearch('nature')">Mountain Landscapes</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" onclick="quickSearch('cars')">Sports Cars</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" onclick="quickSearch('flowers')">Botanicals</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" onclick="quickSearch('architecture')">Architecture</button>
+        <span aria-hidden="true">·</span>
+        <button type="button" onclick="quickSearch('space')">Night Sky</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- AdSense Placement 1: Top Leaderboard Between Hero & Featured Categories -->
+  <div class="ad-section">
+    <div class="container">
+      <!-- Google AdSense Slot: Top Responsive Leaderboard (728x90 / Responsive) -->
+      <aside class="ad-slot" aria-label="Advertisement">
+        <span class="ad-label">Advertisement</span>
+        <span class="ad-hint">AdSense Responsive Leaderboard Unit (728 × 90 / Mobile Banner)</span>
+      </aside>
+    </div>
+  </div>
+
+  <!-- SEO Featured Categories Section -->
+  <section class="featured-categories" id="featured-categories" aria-labelledby="featuredCatHeading">
+    <div class="container">
+      <div class="section-head">
+        <div>
+          <div class="section-eyebrow">Editorial Collections</div>
+          <h2 id="featuredCatHeading">Featured Categories</h2>
+        </div>
+        <p class="section-sub">Explore our most-downloaded 4K photography collections organized by visual mood, lighting, and screen orientation.</p>
+      </div>
+
+      <div class="categories-grid">
+        <button type="button" class="category-card" onclick="selectCategoryAndScroll('nature')">
+          <div class="category-thumb">
+            <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=800&q=80" alt="4K Nature and Mountain Wallpapers" loading="lazy" referrerpolicy="no-referrer" />
+          </div>
+          <div class="category-body">
+            <div class="category-meta">4K Ultra HD · Desktop &amp; Mobile</div>
+            <h3>Nature &amp; Alpine Landscapes</h3>
+            <p>Crisp alpine peaks, misty pine valleys, and calm reflective lakes captured in natural golden-hour light for ultra-wide and mobile screens.</p>
+            <span class="category-cta">Browse Nature →</span>
+          </div>
+        </button>
+
+        <button type="button" class="category-card" onclick="selectCategoryAndScroll('cars')">
+          <div class="category-thumb">
+            <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80" alt="Luxury Sports Cars 4K Wallpapers" loading="lazy" referrerpolicy="no-referrer" />
+          </div>
+          <div class="category-body">
+            <div class="category-meta">3840 × 2160 · Widescreen</div>
+            <h3>Automotive &amp; Sports Cars</h3>
+            <p>High-contrast automotive portraits featuring iconic European coupés, classic muscle silhouettes, and dramatic studio reflections.</p>
+            <span class="category-cta">Browse Cars →</span>
+          </div>
+        </button>
+
+        <button type="button" class="category-card" onclick="selectCategoryAndScroll('flowers')">
+          <div class="category-thumb">
+            <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=80" alt="Aesthetic Flower and Botanical Wallpapers" loading="lazy" referrerpolicy="no-referrer" />
+          </div>
+          <div class="category-body">
+            <div class="category-meta">Vertical 9:16 · Lock Screen</div>
+            <h3>Botanical &amp; Floral Macros</h3>
+            <p>Soft spring blossoms, pastel petals, and shallow-depth botanical studies tailored cleanly for smartphone lock screens and minimalist desks.</p>
+            <span class="category-cta">Browse Flowers →</span>
+          </div>
+        </button>
+
+        <button type="button" class="category-card" onclick="selectCategoryAndScroll('architecture')">
+          <div class="category-thumb">
+            <img src="https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=800&q=80" alt="Mosque and Modern Architecture Wallpapers" loading="lazy" referrerpolicy="no-referrer" />
+          </div>
+          <div class="category-body">
+            <div class="category-meta">Editorial · Geometric Framing</div>
+            <h3>Architecture &amp; Landmarks</h3>
+            <p>Timeless mosque domes, clean minimalist concrete lines, and neon night cityscapes photographed with crisp architectural symmetry.</p>
+            <span class="category-cta">Browse Architecture →</span>
+          </div>
+        </button>
+
+        <button type="button" class="category-card" onclick="selectCategoryAndScroll('space')">
+          <div class="category-thumb">
+            <img src="https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=800&q=80" alt="Deep Space and Milky Way 4K Wallpapers" loading="lazy" referrerpolicy="no-referrer" />
+          </div>
+          <div class="category-body">
+            <div class="category-meta">AMOLED Dark · High Contrast</div>
+            <h3>Space, Nebulas &amp; Night Sky</h3>
+            <p>Deep-contrast astrophotography, glowing Milky Way ridges, and starfields crafted to shine on OLED smartphones and dark-mode setups.</p>
+            <span class="category-cta">Browse Space →</span>
+          </div>
+        </button>
+
+        <button type="button" class="category-card" onclick="selectCategoryAndScroll('animals')">
+          <div class="category-thumb">
+            <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=800&q=80" alt="Wildlife and Pet Portrait Wallpapers" loading="lazy" referrerpolicy="no-referrer" />
+          </div>
+          <div class="category-body">
+            <div class="category-meta">HD &amp; 4K · Intimate Portraits</div>
+            <h3>Wildlife &amp; Animal Portraits</h3>
+            <p>Expressive close-up portraits and serene wildlife moments captured with crisp natural detail for phones and tablets.</p>
+            <span class="category-cta">Browse Animals →</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- AdSense Placement 2: Between Featured Categories & Masonry Gallery -->
+  <div class="ad-section">
+    <div class="container">
+      <!-- Google AdSense Slot: In-Feed Horizontal Display Unit -->
+      <aside class="ad-slot" aria-label="Advertisement">
+        <span class="ad-label">Advertisement</span>
+        <span class="ad-hint">AdSense In-Feed Display Unit (Auto-Responsive)</span>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Main Masonry Wallpaper Gallery -->
+  <main class="gallery-section" id="gallery">
+    <div class="container">
+      <div class="section-head" style="margin-bottom: 24px;">
+        <div>
+          <div class="section-eyebrow">Live Archive</div>
+          <h2>Curated 4K Wallpapers</h2>
+        </div>
+        <p class="section-sub">Click any photograph for a full-screen preview and instant watermark-free download.</p>
+      </div>
+
+      <!-- Interactive Category Filter Strip -->
+      <div class="filter-strip" id="categories" role="tablist" aria-label="Wallpaper Categories">
+        <button type="button" class="cat-btn active" data-cat="all">All Photos</button>
+        <button type="button" class="cat-btn" data-cat="nature">Nature</button>
+        <button type="button" class="cat-btn" data-cat="wallpapers">4K Wallpapers</button>
+        <button type="button" class="cat-btn" data-cat="cars">Cars</button>
+        <button type="button" class="cat-btn" data-cat="flowers">Flowers</button>
+        <button type="button" class="cat-btn" data-cat="animals">Animals</button>
+        <button type="button" class="cat-btn" data-cat="architecture">Architecture</button>
+        <button type="button" class="cat-btn" data-cat="space">Space &amp; Night</button>
+      </div>
+
+      <!-- Sort & Device Toolbar -->
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <span class="result-count" id="resultCount">12 wallpapers</span>
+          <button type="button" class="reset-filter-btn" id="resetFilterBtn" onclick="resetAllFilters()">Reset filters</button>
+        </div>
+
+        <div class="toolbar-controls">
+          <div class="segmented-group sort-tabs" aria-label="Sort order">
+            <button type="button" class="tab-btn active" onclick="setSort(this, 'featured')">Featured</button>
+            <button type="button" class="tab-btn" onclick="setSort(this, 'newest')">Newest</button>
+            <button type="button" class="tab-btn" onclick="setSort(this, 'popular')">Popular</button>
+          </div>
+
+          <div class="segmented-group device-tabs" aria-label="Screen orientation">
+            <button type="button" class="tab-btn active" onclick="setDevice(this, 'all')">All Screens</button>
+            <button type="button" class="tab-btn" onclick="setDevice(this, 'desktop')">Desktop (16:9)</button>
+            <button type="button" class="tab-btn" onclick="setDevice(this, 'mobile')">Mobile (9:16)</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="masonry-grid" id="photoGrid"></div>
+
+      <div class="load-more-wrap">
+        <button type="button" class="load-more-btn" id="loadMoreBtn" onclick="loadMorePhotos()">Load more 4K wallpapers</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- AdSense Placement 3: Between Gallery & Editorial SEO Section -->
+  <div class="ad-section">
+    <div class="container">
+      <!-- Google AdSense Slot: Multiplex / Mid-Page Responsive Display Unit -->
+      <aside class="ad-slot ad-slot--tall" aria-label="Advertisement">
+        <span class="ad-label">Advertisement</span>
+        <span class="ad-hint">AdSense Multiplex / Responsive Display Unit</span>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Editorial SEO Content & Internal Linking Section -->
+  <section class="seo-section" id="seo-about">
+    <div class="container">
+      <div class="seo-grid">
+        <div class="seo-text">
+          <h2>Download Free 4K Ultra HD Wallpapers on PeekWalla</h2>
+          <p>PeekWalla is an editorial wallpaper magazine offering curated, high-resolution photography for every display. Whether you are framing a crisp 3840 × 2160 widescreen background for macOS and Windows or selecting a vertical 9:16 portrait for iPhone and Android, every image is watermark-free and formatted for sharp clarity.</p>
+          <p>Our archive highlights serene mountain landscapes, classic and exotic automobiles, delicate botanical macro shots, sacred architectural geometry, and deep-space astrophotography.</p>
+        </div>
+        <div class="popular-searches">
+          <h3>Popular Wallpaper Collections</h3>
+          <div class="seo-links-grid">
+            <button type="button" onclick="quickSearch('nature')">4K Nature Wallpapers</button>
+            <button type="button" onclick="quickSearch('cars')">Luxury &amp; Sports Cars 4K</button>
+            <button type="button" onclick="quickSearch('flowers')">Aesthetic Flower Backgrounds</button>
+            <button type="button" onclick="quickSearch('architecture')">Architecture &amp; Landmarks</button>
+            <button type="button" onclick="quickSearch('animals')">Wildlife &amp; Pet Portraits</button>
+            <button type="button" onclick="quickSearch('space')">Dark Space &amp; Galaxy 4K</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contributor CTA -->
+  <div class="container" id="submit-cta">
+    <section class="cta-banner">
+      <h2>Share your lens with the PeekWalla archive</h2>
+      <p>Capture high-resolution landscapes, minimalist architecture, or automotive photography? Submit your 4K work to be featured in our curated magazine.</p>
+      <button type="button" class="btn-primary" onclick="openSubmitModal()">Submit a photo →</button>
+    </section>
+  </div>
+
+  <!-- AdSense Placement 4: Pre-Footer Responsive Banner -->
+  <div class="ad-section">
+    <div class="container">
+      <!-- Google AdSense Slot: Pre-Footer Responsive Display Unit -->
+      <aside class="ad-slot" aria-label="Advertisement">
+        <span class="ad-label">Advertisement</span>
+        <span class="ad-hint">AdSense Footer Banner Unit (728 × 90 / Responsive)</span>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <strong>PeekWalla</strong>
+          <p>Curated 4K Wallpapers &amp; Editorial Photography · © 2026 PeekWalla</p>
+        </div>
+        <div class="footer-links">
+          <a href="#seo-about">About</a>
+          <button type="button" onclick="openInfoModal('Contact PeekWalla', 'For licensing inquiries, takedown requests, or contributor partnerships, reach out to editorial@peekwalla.com.')">Contact</button>
+          <button type="button" onclick="openInfoModal('Privacy Policy', 'PeekWalla respects visitor privacy. We do not sell personal browsing data and use privacy-conscious analytics and standard advertising cookies.')">Privacy Policy</button>
+          <button type="button" onclick="openInfoModal('Terms of Use', 'Wallpapers on PeekWalla are provided free for personal desktop and mobile device backgrounds. Commercial redistribution without creator consent is prohibited.')">Terms</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Full-Screen Mobile-Ready Wallpaper Lightbox Modal -->
+  <div class="modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" onclick="closeModal()">
+    <div class="modal-content" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="modalTitle">Wallpaper Title</div>
+          <div class="modal-author" id="modalAuthor">Photo by Creator</div>
+        </div>
+        <button type="button" class="btn-outline" onclick="closeModal()" aria-label="Close preview">✕ Close</button>
+      </div>
+      <div class="modal-body">
+        <img id="modalImg" src="" alt="Wallpaper Preview" referrerpolicy="no-referrer" />
+      </div>
+      <div class="modal-footer">
+        <div class="modal-specs" id="modalSpecs">3840 × 2160 · 4K Ultra HD · Free Personal License</div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" id="copyUrlBtn" onclick="copyCurrentPhotoLink()">Copy Link</button>
+          <a id="modalDownloadLink" href="#" target="_blank" rel="noopener" download class="btn-primary" style="background:var(--accent); color:#ffffff;">↓ Download Free</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contributor Submission Modal -->
+  <div class="modal" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitModalTitle" onclick="closeSubmitModal()">
+    <div class="dialog-card" onclick="event.stopPropagation()">
+      <h3 id="submitModalTitle">Submit a 4K Photograph</h3>
+      <p>Share an original high-resolution photograph for editorial review on PeekWalla.</p>
+      <form id="submitPhotoForm" onsubmit="handlePhotoSubmit(event)">
+        <div class="form-field">
+          <label for="subTitle">Photograph Title</label>
+          <input type="text" id="subTitle" required placeholder="e.g., Misty Pine Valley at Dawn" />
+        </div>
+        <div class="form-field">
+          <label for="subAuthor">Photographer Name</label>
+          <input type="text" id="subAuthor" required placeholder="Your name or studio" />
+        </div>
+        <div class="form-field">
+          <label for="subCategory">Collection Category</label>
+          <select id="subCategory">
+            <option value="nature">Nature &amp; Landscapes</option>
+            <option value="cars">Automotive &amp; Cars</option>
+            <option value="flowers">Botanicals &amp; Flowers</option>
+            <option value="architecture">Architecture</option>
+            <option value="space">Space &amp; Night Sky</option>
+            <option value="animals">Wildlife &amp; Animals</option>
+          </select>
+        </div>
+        <div class="submit-feedback" id="submitFeedback">Thank you. Your submission details have been recorded for review.</div>
+        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:18px;">
+          <button type="button" class="btn-outline" onclick="closeSubmitModal()">Cancel</button>
+          <button type="submit" class="btn-primary">Send Submission</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Info Modal (Contact / Privacy / Terms) -->
+  <div class="modal" id="infoModal" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle" onclick="closeInfoModal()">
+    <div class="dialog-card" onclick="event.stopPropagation()">
+      <h3 id="infoModalTitle">Information</h3>
+      <p id="infoModalBody"></p>
+      <div style="display:flex; justify-content:flex-end;">
+        <button type="button" class="btn-primary" onclick="closeInfoModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const initialWallpapers = [
+      { id: 1, title: "Mountain lake with calm alpine reflections", author: "Luca Bravo", category: "nature wallpapers", device: "desktop", res: "4K", dims: "3840 × 2160", popularity: 98, url: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=85" },
+      { id: 2, title: "Soft pink spring blossoms in bloom", author: "Annie Spratt", category: "flowers wallpapers", device: "mobile", res: "4K", dims: "2160 × 3840", popularity: 92, url: "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1000&q=85" },
+      { id: 3, title: "Luxury Porsche 911 GT studio silhouette", author: "Alex Suprun", category: "cars wallpapers", device: "desktop", res: "4K", dims: "3840 × 2160", popularity: 96, url: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=85" },
+      { id: 4, title: "Morning sunlight through emerald forest", author: "Sebastian Unrau", category: "nature wallpapers", device: "desktop", res: "4K", dims: "3840 × 2160", popularity: 91, url: "https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=1000&q=85" },
+      { id: 5, title: "Expressive close-up feline portrait", author: "PeekWalla Editorial", category: "animals", device: "mobile", res: "HD", dims: "1440 × 2560", popularity: 84, url: "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&w=1000&q=85" },
+      { id: 6, title: "Snowy mountain ridge at golden dawn", author: "Simon Berger", category: "nature wallpapers", device: "desktop", res: "4K", dims: "3840 × 2160", popularity: 95, url: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85" },
+      { id: 7, title: "Grand mosque dome & courtyard symmetry", author: "PeekWalla Editorial", category: "architecture wallpapers", device: "mobile", res: "4K", dims: "2160 × 3840", popularity: 94, url: "https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=1000&q=85" },
+      { id: 8, title: "Classic crimson muscle car profile", author: "PeekWalla Editorial", category: "cars", device: "desktop", res: "4K", dims: "3840 × 2160", popularity: 89, url: "https://images.unsplash.com/photo-1494972308805-463bc619d34e?auto=format&fit=crop&w=1000&q=85" },
+      { id: 9, title: "Deep Atlantic ocean swell", author: "PeekWalla Editorial", category: "nature wallpapers", device: "mobile", res: "4K", dims: "2160 × 3840", popularity: 90, url: "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=1000&q=85" },
+      { id: 10, title: "Deep space nebula & star clusters", author: "PeekWalla Editorial", category: "space wallpapers", device: "desktop", res: "4K", dims: "3840 × 2160", popularity: 97, url: "https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1000&q=85" },
+      { id: 11, title: "Golden desert dunes in late afternoon", author: "PeekWalla Editorial", category: "nature", device: "desktop", res: "4K", dims: "3840 × 2160", popularity: 88, url: "https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=1000&q=85" },
+      { id: 12, title: "Minimalist architectural facade geometry", author: "PeekWalla Editorial", category: "architecture", device: "mobile", res: "HD", dims: "1440 × 2560", popularity: 86, url: "https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1000&q=85" }
+    ];
+
+    const extraWallpapers = [
+      { id: 13, title: "Misty pine valley morning light", author: "Lukasz Szmigiel", category: "nature wallpapers", device: "desktop", res: "4K", dims: "3840 × 2160", popularity: 93, url: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1000&q=85" },
+      { id: 14, title: "Neon Tokyo rain-washed avenue", author: "Jezael Melgoza", category: "architecture wallpapers", device: "mobile", res: "4K", dims: "2160 × 3840", popularity: 95, url: "https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=1000&q=85" },
+      { id: 15, title: "Milky Way arch over mountain ridge", author: "Nathan Anderson", category: "space wallpapers", device: "mobile", res: "4K", dims: "2160 × 3840", popularity: 99, url: "https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?auto=format&fit=crop&w=1000&q=85" }
+    ];
+
+    let allItems = [...initialWallpapers];
+    let currentCategory = 'all';
+    let currentDevice = 'all';
+    let currentSort = 'featured';
+    let searchQuery = '';
+    let activeModalItem = null;
+    const likedIds = new Set();
+
+    const grid = document.getElementById('photoGrid');
+    const heroInput = document.getElementById('heroSearchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const resultCountEl = document.getElementById('resultCount');
+    const resetFilterBtn = document.getElementById('resetFilterBtn');
+
+    function getFilteredItems() {
+      const filtered = allItems.filter(item => {
+        const matchCat = currentCategory === 'all' || item.category.includes(currentCategory);
+        const matchDev = currentDevice === 'all' || item.device === currentDevice;
+        const matchSearch = !searchQuery ||
+          item.title.toLowerCase().includes(searchQuery) ||
+          item.category.toLowerCase().includes(searchQuery) ||
+          item.author.toLowerCase().includes(searchQuery);
+        return matchCat && matchDev && matchSearch;
+      });
+
+      if (currentSort === 'newest') {
+        return [...filtered].sort((a, b) => b.id - a.id);
+      }
+      if (currentSort === 'popular') {
+        return [...filtered].sort((a, b) => b.popularity - a.popularity);
+      }
+      return filtered;
+    }
+
+    function renderGallery() {
+      grid.innerHTML = '';
+      const filtered = getFilteredItems();
+
+      resultCountEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'wallpaper' : 'wallpapers'}`;
+      const hasActiveFilter = currentCategory !== 'all' || currentDevice !== 'all' || searchQuery !== '';
+      resetFilterBtn.classList.toggle('visible', hasActiveFilter);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="empty-state" style="column-span: all;">
+            <p>No wallpapers matched your current filter.</p>
+            <button type="button" class="btn-outline" onclick="resetAllFilters()">Show all wallpapers</button>
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const isLiked = likedIds.has(item.id);
+        const card = document.createElement('article');
+        card.className = 'photo-card';
+        card.tabIndex = 0;
+        card.setAttribute('aria-label', item.title);
+        card.onclick = () => openModal(item);
+        card.onkeydown = (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openModal(item);
+          }
+        };
+
+        const deviceLabel = item.device === 'desktop' ? 'Desktop' : 'Mobile';
+        const metaLine = `${item.res} · ${deviceLabel} · ${item.author}`;
+
+        card.innerHTML = `
+          <div class="photo-frame">
+            <img
+              src="${item.url}"
+              alt="${item.title}"
+              loading="lazy"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            />
+            <div class="photo-fallback">${item.title}</div>
+            <div class="card-overlay">
+              <div class="card-footer">
+                <div class="photo-meta">
+                  <span class="photo-title">${item.title}</span>
+                  <span class="photo-sub">${metaLine}</span>
+                </div>
+                <div class="card-actions" onclick="event.stopPropagation()">
+                  <button type="button" class="icon-btn ${isLiked ? 'liked' : ''}" onclick="toggleLike(${item.id}, this)" title="Save favorite" aria-label="Like wallpaper">
+                    ${isLiked ? '♥' : '♡'}
+                  </button>
+                  <a href="${item.url}" target="_blank" rel="noopener" download class="download-btn" title="Download wallpaper">↓ Download</a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="mobile-card-bar" onclick="event.stopPropagation()">
+            <div class="photo-meta">
+              <span class="photo-title">${item.title}</span>
+              <span class="photo-sub">${item.res} · ${deviceLabel}</span>
+            </div>
+            <div class="card-actions">
+              <button type="button" class="icon-btn ${isLiked ? 'liked' : ''}" onclick="toggleLike(${item.id}, this)" aria-label="Like wallpaper">
+                ${isLiked ? '♥' : '♡'}
+              </button>
+              <a href="${item.url}" target="_blank" rel="noopener" download class="download-btn">↓ Save</a>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function toggleLike(id, btn) {
+      if (likedIds.has(id)) {
+        likedIds.delete(id);
+      } else {
+        likedIds.add(id);
+      }
+      renderGallery();
+    }
+
+    // Category filter strip
+    document.querySelectorAll('.cat-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentCategory = btn.dataset.cat;
+        renderGallery();
+      });
+    });
+
+    function selectCategoryAndScroll(cat) {
+      currentCategory = cat;
+      searchQuery = '';
+      heroInput.value = '';
+      clearSearchBtn.classList.remove('visible');
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.cat === cat);
+      });
+      renderGallery();
+      document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function setDevice(btn, device) {
+      document.querySelectorAll('.device-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentDevice = device;
+      renderGallery();
+    }
+
+    function setSort(btn, sortType) {
+      document.querySelectorAll('.sort-tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentSort = sortType;
+      renderGallery();
+    }
+
+    function applySearch() {
+      searchQuery = heroInput.value.trim().toLowerCase();
+      clearSearchBtn.classList.toggle('visible', searchQuery.length > 0);
+      renderGallery();
+      document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function clearSearch() {
+      heroInput.value = '';
+      searchQuery = '';
+      clearSearchBtn.classList.remove('visible');
+      renderGallery();
+      heroInput.focus();
+    }
+
+    heroInput.addEventListener('input', (e) => {
+      searchQuery = e.target.value.trim().toLowerCase();
+      clearSearchBtn.classList.toggle('visible', searchQuery.length > 0);
+      renderGallery();
+    });
+
+    heroInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        applySearch();
+      }
+    });
+
+    function quickSearch(term) {
+      searchQuery = term.toLowerCase();
+      heroInput.value = term;
+      clearSearchBtn.classList.add('visible');
+      currentCategory = 'all';
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.cat === 'all');
+      });
+      renderGallery();
+      document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function resetAllFilters() {
+      currentCategory = 'all';
+      currentDevice = 'all';
+      currentSort = 'featured';
+      searchQuery = '';
+      heroInput.value = '';
+      clearSearchBtn.classList.remove('visible');
+
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === 'all'));
+      document.querySelectorAll('.device-tabs .tab-btn').forEach((b, idx) => b.classList.toggle('active', idx === 0));
+      document.querySelectorAll('.sort-tabs .tab-btn').forEach((b, idx) => b.classList.toggle('active', idx === 0));
+
+      renderGallery();
+    }
+
+    function loadMorePhotos() {
+      allItems = [...allItems, ...extraWallpapers];
+      renderGallery();
+      document.getElementById('loadMoreBtn').style.display = 'none';
+    }
+
+    // Dark / Light Mode Toggle
+    const themeToggle = document.getElementById('themeToggle');
+    const moonIcon = document.getElementById('moonIcon');
+    const sunIcon = document.getElementById('sunIcon');
+
+    themeToggle.addEventListener('click', () => {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      moonIcon.style.display = isDark ? 'block' : 'none';
+      sunIcon.style.display = isDark ? 'none' : 'block';
+    });
+
+    // Wallpaper Preview Lightbox Modal
+    function openModal(item) {
+      activeModalItem = item;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalAuthor').textContent = `Photo by ${item.author}`;
+      document.getElementById('modalImg').src = item.url;
+      document.getElementById('modalImg').alt = item.title;
+      document.getElementById('modalSpecs').textContent = `${item.dims} · ${item.res} Ultra HD · ${item.device.toUpperCase()} · Free Personal License`;
+      document.getElementById('modalDownloadLink').href = item.url;
+      document.getElementById('copyUrlBtn').textContent = 'Copy Link';
+      document.getElementById('previewModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('previewModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function copyCurrentPhotoLink() {
+      if (!activeModalItem) return;
+      const btn = document.getElementById('copyUrlBtn');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(activeModalItem.url).then(() => {
+          btn.textContent = 'Copied!';
+          setTimeout(() => { btn.textContent = 'Copy Link'; }, 1800);
+        }).catch(() => {
+          btn.textContent = 'Link Ready';
+        });
+      }
+    }
+
+    // Contributor Submit Modal
+    function openSubmitModal() {
+      document.getElementById('submitFeedback').classList.remove('visible');
+      document.getElementById('submitModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeSubmitModal() {
+      document.getElementById('submitModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function handlePhotoSubmit(e) {
+      e.preventDefault();
+      document.getElementById('submitFeedback').classList.add('visible');
+      document.getElementById('submitPhotoForm').reset();
+    }
+
+    // Info Modal
+    function openInfoModal(title, body) {
+      document.getElementById('infoModalTitle').textContent = title;
+      document.getElementById('infoModalBody').textContent = body;
+      document.getElementById('infoModal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeInfoModal() {
+      document.getElementById('infoModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+        closeSubmitModal();
+        closeInfoModal();
+      }
+    });
+
+    renderGallery();
+  </script>
+</body>
+</html>
