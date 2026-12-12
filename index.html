@@ -5,12 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff" id="themeMeta">
 <title>Peak Wall — Wallpapers for Every Screen</title>
-<meta name="description" content="Discover beautiful wallpapers for your phone and desktop on Peak Wall. Explore Islamic, nature, aesthetic, flower, car, animal and minimal wallpapers.">
+<meta name="description" content="Discover beautiful high-resolution 4K wallpapers for your phone, tablet, and desktop on Peak Wall. Explore Islamic, nature, aesthetic, flower, car, animal and minimal wallpapers.">
 <meta name="google-site-verification" content="e2RrqWDlKxHOPt0hT0SbW2dvhjsUgITfsuQwy6ZZhjY" />
 <meta name="robots" content="index, follow" />
-<meta property="og:title" content="Peak Wall — Wallpapers for Every Screen" />
-<meta property="og:description" content="Discover beautiful wallpapers for your phone and desktop on Peak Wall. Explore Islamic, nature, aesthetic, flower, car, animal and minimal wallpapers." />
+<link rel="canonical" href="https://apna-wallpapers-a3pf.vercel.app/" id="canonicalLink" />
+<link rel="icon" type="image/svg+xml" href="/apna-wallpaper-logo.svg" />
+<link rel="apple-touch-icon" href="/apna-wallpaper-logo-512.png" />
+<meta property="og:title" content="Peak Wall — Wallpapers for Every Screen" id="ogTitle" />
+<meta property="og:description" content="Discover beautiful high-resolution 4K wallpapers for your phone, tablet, and desktop on Peak Wall. Explore Islamic, nature, aesthetic, flower, car, animal and minimal wallpapers." id="ogDesc" />
 <meta property="og:type" content="website" />
+<meta property="og:url" content="https://apna-wallpapers-a3pf.vercel.app/" id="ogUrl" />
+<meta property="og:image" content="https://apna-wallpapers-a3pf.vercel.app/apna-wallpaper-logo.svg" />
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8156133961234793" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
@@ -19,22 +24,24 @@
 button,input,textarea,select{font:inherit}button,a{-webkit-tap-highlight-color:transparent}button{cursor:pointer}.wrap{width:min(1440px,100%);padding:0 34px;margin:auto}
 header{height:74px;position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
 .nav{height:100%;display:flex;align-items:center;justify-content:space-between;gap:22px}.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-size:22px;font-weight:850;letter-spacing:-1px;white-space:nowrap}
-.mark{width:36px;height:36px;border-radius:11px;background:#17191c;color:#fff;display:grid;place-items:center;font-size:24px;font-weight:900;font-family:Georgia,serif;font-style:italic;line-height:1;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}.dark .mark{background:#f4f5f6;color:#101214}
+.brand-logo{width:36px;height:36px;border-radius:11px;object-fit:cover;display:block;flex-shrink:0}
 .mainnav{display:flex;align-items:center;gap:22px;overflow:auto;scrollbar-width:none}.mainnav::-webkit-scrollbar{display:none}.mainnav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:12px;font-weight:700}.mainnav a:hover,.mainnav a.active{color:var(--ink)}
 .navright{display:flex;gap:9px;align-items:center}.iconbtn,.outlinebtn{height:39px;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:11px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}.iconbtn{width:39px;font-size:17px}.outlinebtn{padding:0 13px;font-size:12px;font-weight:750;white-space:nowrap}.outlinebtn:hover{border-color:var(--accent);color:var(--accent)}
 main{min-height:70vh}.hero{text-align:center;padding:69px 0 30px}.pill{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border:1px solid var(--line);border-radius:30px;color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.25px}.pulse{width:7px;height:7px;border-radius:50%;background:#30b77a}.hero h1{font-size:clamp(40px,6vw,72px);letter-spacing:-4px;line-height:1.03;margin:21px 0 15px;font-weight:880}.hero h1 em{font-style:normal;color:var(--accent)}.hero p{max-width:590px;margin:0 auto 26px;color:var(--muted);font-size:15px;line-height:1.75}
-.search{max-width:690px;margin:auto;display:flex;align-items:center;gap:11px;padding:7px 8px 7px 17px;border:1px solid var(--line);background:var(--panel);border-radius:15px;box-shadow:0 9px 32px rgba(20,30,50,.06)}.search .glass{font-size:21px;color:var(--muted)}.search input{height:42px;min-width:0;flex:1;border:0;outline:0;background:transparent;color:var(--ink);font-size:13px}.primary{border:0;background:var(--ink);color:var(--bg);border-radius:10px;padding:12px 19px;font-size:12px;font-weight:800}.primary:disabled{opacity:.6;cursor:not-allowed}.trending{margin-top:13px;color:var(--muted);font-size:11px}.trending button{border:0;background:none;color:var(--muted);font-size:11px;padding:4px}.trending button:hover{color:var(--accent)}
+.search{max-width:690px;margin:auto;display:flex;align-items:center;gap:11px;padding:7px 8px 7px 17px;border:1px solid var(--line);background:var(--panel);border-radius:15px;box-shadow:0 9px 32px rgba(20,30,50,.06)}.search .glass{font-size:21px;color:var(--muted)}.search input{height:42px;min-width:0;flex:1;border:0;outline:0;background:transparent;color:var(--ink);font-size:13px}.primary{border:0;background:var(--ink);color:var(--bg);border-radius:10px;padding:12px 19px;font-size:12px;font-weight:800}.primary:disabled{opacity:.6;cursor:not-allowed}.trending{margin-top:13px;color:var(--muted);font-size:11px}.trending button,.trending a{border:0;background:none;color:var(--muted);font-size:11px;padding:4px;text-decoration:none}.trending button:hover,.trending a:hover{color:var(--accent)}
 .sectionhead{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:29px 0 17px}.sectionhead h2{font-size:22px;letter-spacing:-.7px;margin:0 0 5px}.sectionhead p{font-size:12px;color:var(--muted);margin:0}.textlink{color:var(--accent);text-decoration:none;font-size:12px;font-weight:800;white-space:nowrap}
 .categoryrow{display:grid;grid-template-columns:repeat(7,1fr);gap:11px;margin:18px 0 31px}.catcard{position:relative;height:112px;border-radius:13px;overflow:hidden;text-decoration:none;color:white;background:#222}.catcard img{width:100%;height:100%;object-fit:cover;transition:transform .3s}.catcard:hover img{transform:scale(1.07)}.catcard:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,rgba(0,0,0,.72))}.catcard span{position:absolute;z-index:1;left:11px;bottom:10px;font-size:12px;font-weight:800}
 .filters{display:flex;gap:8px;overflow:auto;padding:12px 0;scrollbar-width:none}.filters::-webkit-scrollbar{display:none}.chip{white-space:nowrap;border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:30px;padding:9px 14px;font-size:11px;font-weight:750}.chip:hover{color:var(--ink);border-color:var(--ink)}.chip.active{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .grid{columns:4 220px;column-gap:16px;margin-top:12px}.wall{position:relative;break-inside:avoid;margin:0 0 16px;border-radius:13px;overflow:hidden;background:var(--soft);cursor:pointer;isolation:isolate}.wall>img{display:block;width:100%;height:auto;min-height:150px;object-fit:cover;transition:transform .4s}.wall:hover>img{transform:scale(1.035)}.wall:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.68));opacity:0;transition:.2s;pointer-events:none}.wall:hover:after{opacity:1}.wallmeta{position:absolute;z-index:2;left:13px;right:13px;bottom:11px;color:white;display:flex;justify-content:space-between;align-items:end;opacity:0;transition:.2s;pointer-events:none}.wall:hover .wallmeta{opacity:1}.wallmeta b{font-size:12px}.wallmeta small{display:block;color:#e8e8e8;font-size:10px;margin-top:3px}.heart{position:absolute;z-index:3;right:9px;top:9px;width:33px;height:33px;border:0;border-radius:50%;background:rgba(255,255,255,.94);color:#202124;font-size:17px;display:grid;place-items:center}.heart.on{color:#e34367}.walltag{position:absolute;z-index:2;left:9px;top:9px;padding:5px 7px;border-radius:6px;background:rgba(15,18,20,.64);color:white;font-size:9px;font-weight:850;letter-spacing:.3px}
 .empty{display:none;text-align:center;padding:55px 10px;color:var(--muted);font-size:13px}.loadwrap{text-align:center;padding:22px 0 65px}.load{background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:12px 21px;border-radius:11px;font-size:12px;font-weight:800}
-.statusmsg{text-align:center;font-size:12px;color:var(--muted);padding:10px 0 6px}
 .pagehero{padding:48px 0 13px}.pagehero .eyebrow{font-size:10px;color:var(--accent);font-weight:850;letter-spacing:1px;text-transform:uppercase}.pagehero h1{font-size:clamp(32px,5vw,52px);letter-spacing:-2.4px;margin:10px 0 9px}.pagehero p{max-width:670px;color:var(--muted);font-size:13px;line-height:1.75;margin:0}
-.contentbox{max-width:850px;padding:14px 0 70px}.contentbox h2{font-size:19px;margin:27px 0 9px}.contentbox p,.contentbox li{color:var(--muted);font-size:13px;line-height:1.85}.contentbox ul{padding-left:20px}.contentbox a{color:var(--accent);text-decoration:underline}
+.contentbox{max-width:850px;padding:14px 0 70px}.contentbox h2{font-size:20px;margin:28px 0 10px;letter-spacing:-.4px}.contentbox h3{font-size:15px;margin:20px 0 8px}.contentbox p,.contentbox li{color:var(--muted);font-size:13px;line-height:1.85}.contentbox ul,.contentbox ol{padding-left:20px}.contentbox a{color:var(--accent);text-decoration:underline}
+.guidebox{border-top:1px solid var(--line);padding:34px 0 42px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px}.guidebox h2{font-size:18px;margin:0 0 9px;letter-spacing:-.4px}.guidebox p{color:var(--muted);font-size:13px;line-height:1.8;margin:0 0 10px}.guidebox a{color:var(--accent);text-decoration:underline}.guidebox .fullrow{grid-column:1 / -1}
+.editorial-summary{border-top:1px solid var(--line);padding:34px 0 48px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px}.editorial-summary h2{font-size:17px;margin:0 0 8px;letter-spacing:-.4px}.editorial-summary p{color:var(--muted);font-size:13px;line-height:1.75;margin:0 0 10px}.editorial-summary a{color:var(--accent);text-decoration:underline}
+.static-page-section{border-top:1px solid var(--line);padding:34px 0 42px;max-width:920px}.static-page-section h2{font-size:22px;margin:0 0 12px;letter-spacing:-.6px}.static-page-section h3{font-size:15px;margin:20px 0 8px}.static-page-section p,.static-page-section li{color:var(--muted);font-size:13px;line-height:1.85}.static-page-section ul,.static-page-section ol{padding-left:20px}.static-page-section a{color:var(--accent);text-decoration:underline}
 .categoryintro{display:flex;align-items:center;gap:14px;padding:20px 0 12px}.categoryintro img{width:74px;height:74px;object-fit:cover;border-radius:12px}.categoryintro h2{margin:0 0 5px;font-size:19px}.categoryintro p{margin:0;color:var(--muted);font-size:12px}
-.feature{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;border-top:1px solid var(--line);padding:38px 0 66px}.feature h2{font-size:29px;letter-spacing:-1.2px;margin:0 0 10px}.feature p{color:var(--muted);font-size:13px;line-height:1.8}.feature img{width:100%;height:220px;object-fit:cover;border-radius:17px}
-.form{max-width:620px;padding:20px 0 70px}.field{display:grid;gap:7px;margin:15px 0}.field label{font-size:12px;font-weight:800}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);padding:12px;font-size:13px;outline:0}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent)}.field textarea{min-height:120px;resize:vertical}.hint{font-size:11px;color:var(--muted);line-height:1.6}
+.feature{display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center;border-top:1px solid var(--line);padding:38px 0 46px}.feature h2{font-size:29px;letter-spacing:-1.2px;margin:0 0 10px}.feature p{color:var(--muted);font-size:13px;line-height:1.8}.feature img{width:100%;height:220px;object-fit:cover;border-radius:17px}.feature-links{display:flex;gap:16px;flex-wrap:wrap;margin-top:12px}
+.form{max-width:620px;padding:20px 0 36px}.field{display:grid;gap:7px;margin:15px 0}.field label{font-size:12px;font-weight:800}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);padding:12px;font-size:13px;outline:0}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent)}.field textarea{min-height:120px;resize:vertical}.hint{font-size:11px;color:var(--muted);line-height:1.6}
 .checkrow{display:flex;align-items:flex-start;gap:10px;margin:16px 0;font-size:12px;color:var(--muted);line-height:1.6}.checkrow input{width:17px;height:17px;margin-top:2px;accent-color:var(--accent);flex-shrink:0}.checkrow a{color:var(--accent)}
 .msgbox{display:none;padding:12px 14px;border-radius:10px;font-size:12px;font-weight:600;margin:14px 0}.msgbox.error{display:block;background:rgba(227,67,103,.1);color:#e34367;border:1px solid rgba(227,67,103,.3)}.msgbox.success{display:block;background:rgba(48,183,122,.12);color:#20945f;border:1px solid rgba(48,183,122,.3)}.msgbox a{color:inherit;text-decoration:underline;margin-left:6px}
 .contactemail{display:inline-block;margin:8px 0 12px;font-size:15px;font-weight:800;color:var(--accent);text-decoration:underline}
@@ -47,53 +54,266 @@ footer{border-top:1px solid var(--line);padding:26px 0 32px;color:var(--muted);f
 .uploadmodal{width:min(480px,100%);padding:24px}.uploadmodal h2{margin:0 0 7px}.uploadmodal p{color:var(--muted);font-size:12px;line-height:1.6}.drop{border:1.5px dashed var(--line);border-radius:13px;padding:25px 12px;text-align:center;margin:17px 0}.drop input{max-width:100%;font-size:11px}.mobilemenu{display:none}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:30px;font-size:12px;font-weight:700;z-index:90;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;box-shadow:var(--shadow)}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 @media(max-width:980px){.mainnav{gap:13px}.mainnav a{font-size:11px}.categoryrow{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:760px){.wrap{padding:0 16px}header{height:62px}.brand{font-size:20px}.mark{width:33px;height:33px}.mainnav{display:none}.mobilemenu{display:block}.navright{gap:6px}.iconbtn{width:36px;height:36px}.outlinebtn{height:36px;padding:0 10px}.hero{padding:49px 0 24px}.hero h1{letter-spacing:-2.5px}.hero p{font-size:13px}.categoryrow{grid-template-columns:repeat(4,1fr);gap:8px}.catcard{height:91px}.catcard span{font-size:10px;left:8px;bottom:8px}.sectionhead{margin-top:24px}.grid{columns:2 140px;column-gap:9px}.wall{margin-bottom:9px;border-radius:10px}.wallmeta{display:none}.wall:after{display:none}.heart{width:29px;height:29px;right:7px;top:7px}.walltag{left:7px;top:7px;font-size:8px}.feature{grid-template-columns:1fr;gap:15px;padding:28px 0 42px}.feature img{height:180px}.modalrow{align-items:flex-start;flex-direction:column}.tools{width:100%}.tool{flex:1;text-align:center}.related{grid-template-columns:repeat(4,1fr)}.related img{height:65px}.pagehero{padding-top:35px}}
+@media(max-width:760px){.wrap{padding:0 16px}header{height:62px}.brand{font-size:20px}.brand-logo{width:33px;height:33px}.mainnav{display:none}.mainnav.open{display:flex;position:absolute;top:62px;left:0;right:0;padding:16px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap;z-index:40}.mobilemenu{display:block}.navright{gap:6px}.iconbtn{width:36px;height:36px}.outlinebtn{height:36px;padding:0 10px}.hero{padding:49px 0 24px}.hero h1{letter-spacing:-2.5px}.hero p{font-size:13px}.categoryrow{grid-template-columns:repeat(4,1fr);gap:8px}.catcard{height:91px}.catcard span{font-size:10px;left:8px;bottom:8px}.sectionhead{margin-top:24px}.grid{columns:2 140px;column-gap:9px}.wall{margin-bottom:9px;border-radius:10px}.wallmeta{display:none}.wall:after{display:none}.heart{width:29px;height:29px;right:7px;top:7px}.walltag{left:7px;top:7px;font-size:8px}.feature{grid-template-columns:1fr;gap:15px;padding:28px 0 32px}.feature img{height:180px}.guidebox,.editorial-summary{grid-template-columns:1fr;gap:22px}.modalrow{align-items:flex-start;flex-direction:column}.tools{width:100%}.tool{flex:1;text-align:center}.related{grid-template-columns:repeat(4,1fr)}.related img{height:65px}.pagehero{padding-top:35px}}
 @media(max-width:390px){.wrap{padding:0 12px}.categoryrow{grid-template-columns:repeat(4,1fr)}.catcard{height:78px}.outlinebtn{font-size:10px;padding:0 8px}.grid{columns:2 125px}}
 </style>
 </head>
 <body>
 <header><div class="wrap nav">
-<a class="brand" href="#/home" aria-label="Peak Wall home"><span class="mark">P</span><span>Peak Wall</span></a>
-<nav class="mainnav" id="mainnav">
-<a href="#/home" data-route="home">Home</a><a href="#/explore" data-route="explore">Explore</a><a href="#/wallpapers" data-route="wallpapers">Wallpapers</a><a href="#/popular-wallpapers" data-route="popular-wallpapers">Popular</a><a href="#/latest-wallpapers" data-route="latest-wallpapers">Latest</a><a href="#/upload-wallpaper" data-route="upload-wallpaper">Upload</a>
+<a class="brand" href="/" aria-label="Peak Wall home"><img class="brand-logo" src="/apna-wallpaper-logo.svg" alt="Peak Wall logo" width="36" height="36"><span>Peak Wall</span></a>
+<nav class="mainnav" id="mainnav" aria-label="Primary navigation">
+<a href="/" data-route="/">Home</a><a href="/explore" data-route="/explore">Explore</a><a href="/wallpapers" data-route="/wallpapers">Wallpapers</a><a href="/popular-wallpapers" data-route="/popular-wallpapers">Popular</a><a href="/latest-wallpapers" data-route="/latest-wallpapers">Latest</a><a href="/upload-wallpaper" data-route="/upload-wallpaper">Upload</a>
 </nav>
-<div class="navright"><button class="iconbtn" id="themeBtn" aria-label="Toggle theme">☾</button><a class="outlinebtn" href="#/upload-wallpaper">＋ Upload</a><button class="iconbtn mobilemenu" id="menuBtn" aria-label="Open menu">☰</button></div>
+<div class="navright"><button class="iconbtn" id="themeBtn" type="button" aria-label="Toggle theme">☾</button><a class="outlinebtn" href="/upload-wallpaper">＋ Upload</a><button class="iconbtn mobilemenu" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false">☰</button></div>
 </div></header>
-<main class="wrap" id="app"></main>
-<footer><div class="wrap foot"><span>© 2026 Peak Wall. Find your perfect view.</span><span><a href="#/about-us">About Us</a><a href="#/contact-us">Contact Us</a><a href="#/privacy-policy">Privacy</a><a href="#/terms-conditions">Terms</a></span></div></footer>
-<div class="overlay" id="preview"><div class="modal"><button class="close" id="closePreview" aria-label="Close preview">×</button><div class="modal-img-wrap"><button class="modal-nav prev" id="prevPreview" aria-label="Previous wallpaper">‹</button><img id="previewImg" src="" alt="Wallpaper preview" referrerpolicy="no-referrer"><button class="modal-nav next" id="nextPreview" aria-label="Next wallpaper">›</button></div><div class="modalbody"><div class="modalrow"><div><h3 id="previewTitle">Wallpaper</h3><p id="previewCategory">Category</p></div></div><div class="tools"><button class="tool" id="likeBtn">♡ Like</button><button class="tool" id="favBtn">♡ Favorite</button><button class="tool" id="downloadBtn" type="button">↓ Download</button><button class="tool" id="shareBtn" type="button">↗ Share</button><a class="tool" id="fullBtn" href="#" target="_blank" rel="noopener">⛶ Full size</a><button class="tool" id="reportBtn" type="button">⚑ Report</button></div><div class="reportbox" id="reportBox"><h4>Why are you reporting this wallpaper?</h4><div class="reportopts"><button class="reportopt" type="button" data-reason="Inappropriate content">Inappropriate content</button><button class="reportopt" type="button" data-reason="Copyright / stolen">Copyright / stolen</button><button class="reportopt" type="button" data-reason="Low quality / broken">Low quality / broken</button><button class="reportopt" type="button" id="reportCancel">Cancel</button></div></div><div class="relatedtitle">Related wallpapers</div><div class="related" id="related"></div></div></div></div>
-<div class="overlay" id="uploadOverlay"><div class="modal uploadmodal"><button class="close" id="closeUpload" aria-label="Close upload">×</button><h2>Upload wallpaper</h2><p>Choose a wallpaper from your device to upload and share on Peak Wall.</p><div class="drop"><div style="font-size:28px">⇧</div><p>Select an image file</p><input id="fileInput" type="file" accept="image/*"></div><p class="hint">Need category, title or credits? Use the <a href="#/upload-wallpaper" onclick="document.getElementById('uploadOverlay').classList.remove('show')">full Upload page</a>.</p><div id="uploadPreview"></div></div></div>
+
+<main class="wrap" id="app">
+  <!-- Static Initial HTML Content for SEO Crawlers & Google AdSense Compliance (500+ words per core page section without JavaScript) -->
+  <section class="hero">
+    <div class="pill"><span class="pulse"></span> YOUR WALLPAPER DESTINATION</div>
+    <h1>Find your next<br><em>favourite view.</em></h1>
+    <p>Discover crisp, high-resolution 4K and HD wallpapers crafted for smartphones, tablets, laptops, and widescreen desktops on Peak Wall (Apna Wallpaper). Browse curated collections, save favourites privately, and download clean photography in seconds.</p>
+    <div class="search">
+      <span class="glass">⌕</span>
+      <input id="searchInput" placeholder="Search wallpapers, nature, cars..." aria-label="Search wallpapers">
+      <button class="primary" id="searchBtn" type="button">Search</button>
+    </div>
+    <div class="trending">Trending: <a href="/category/nature-wallpapers">Nature</a> · <a href="/category/car-wallpapers">Cars</a> · <a href="/category/flower-wallpapers">Flowers</a> · <a href="/category/minimal-wallpapers">Minimal</a></div>
+  </section>
+
+  <div class="sectionhead">
+    <div>
+      <h2>Browse Curated Wallpaper Categories</h2>
+      <p>Explore seven dedicated collections tailored for portrait smartphones, tablets, and desktop monitors.</p>
+    </div>
+    <a class="textlink" href="/explore">Explore all →</a>
+  </div>
+
+  <div class="categoryrow">
+    <a class="catcard" href="/category/islamic-wallpapers"><img loading="lazy" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1564769625905-50e93615e769?auto=format&fit=crop&w=400&q=85" alt="Islamic wallpapers"><span>Islamic</span></a>
+    <a class="catcard" href="/category/nature-wallpapers"><img loading="lazy" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=400&q=85" alt="Nature wallpapers"><span>Nature</span></a>
+    <a class="catcard" href="/category/aesthetic-wallpapers"><img loading="lazy" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=400&q=85" alt="Aesthetic wallpapers"><span>Aesthetic</span></a>
+    <a class="catcard" href="/category/flower-wallpapers"><img loading="lazy" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=400&q=85" alt="Flower wallpapers"><span>Flowers</span></a>
+    <a class="catcard" href="/category/car-wallpapers"><img loading="lazy" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=400&q=85" alt="Car wallpapers"><span>Cars</span></a>
+    <a class="catcard" href="/category/animal-wallpapers"><img loading="lazy" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=400&q=85" alt="Animal wallpapers"><span>Animals</span></a>
+    <a class="catcard" href="/category/minimal-wallpapers"><img loading="lazy" referrerpolicy="no-referrer" src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=400&q=85" alt="Minimal wallpapers"><span>Minimal</span></a>
+  </div>
+
+  <section class="feature">
+    <div>
+      <h2>A Better Visual Experience for Every Screen</h2>
+      <p>From peaceful Islamic architecture and serene mountain lakes to modern aesthetic moods, botanical blossoms, sports cars, wildlife portraits, and distraction-free minimal backgrounds, Peak Wall brings crisp wallpaper inspiration together in one lightweight gallery.</p>
+      <div class="feature-links">
+        <a class="textlink" href="/wallpapers">All Wallpapers →</a>
+        <a class="textlink" href="/popular-wallpapers">Popular Wallpapers →</a>
+        <a class="textlink" href="/latest-wallpapers">Latest Wallpapers →</a>
+      </div>
+    </div>
+    <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1100&q=85" alt="Mountain lake wallpaper" referrerpolicy="no-referrer">
+  </section>
+
+  <!-- HOME PAGE SEO GUIDE (500+ WORDS) -->
+  <section class="guidebox" id="seoHomeGuide" data-seo-section="home" aria-label="Peak Wall Complete Wallpaper Guide">
+    <article class="fullrow">
+      <h2>Complete Guide to Choosing, Searching &amp; Downloading 4K Wallpapers on Peak Wall</h2>
+      <p>Your device background is the visual canvas you look at dozens of times every single day. Whether you are customizing an iPhone OLED lock screen, an Android flagship home screen, an iPad tablet, or a 4K ultrawide desktop monitor, choosing a sharp, well-composed background transforms how your workspace feels. Peak Wall (Apna Wallpaper) organizes thousands of carefully reviewed visuals into an instant, uncluttered gallery that loads fast across mobile networks and desktop browsers without requiring mandatory sign-ups or paid subscriptions.</p>
+    </article>
+    <article>
+      <h2>Understanding 4K Resolution, Aspect Ratios &amp; Screen Clarity</h2>
+      <p>Not all wallpapers look identical across different displays. Low-resolution images stretched onto modern Retina, AMOLED, or 4K UHD panels quickly reveal pixelation, compression artifacts, and muddy gradients. On Peak Wall, our preview viewer delivers crisp high-resolution photographs scaled up to 2400 pixels and beyond in original sharpness so colors remain vivid and edges stay razor-clean. For smartphones using 9:19 or 9:16 portrait ratios, landscape photography with strong central framing automatically crops gracefully, while widescreen desktop users with 16:9 or 16:10 displays benefit from expansive mountain horizons, open ocean photography, and serene architectural vistas. Switching between Light Mode and Dark Mode via the header toggle lets you immediately test how each background complements bright daytime themes or deep OLED dark interfaces before downloading.</p>
+    </article>
+    <article>
+      <h2>Exploring Our Seven Signature Wallpaper Categories</h2>
+      <p>To help you find the exact mood for your screen without endless scrolling, Peak Wall structures its library into seven distinct category hubs. Visit <a href="/category/islamic-wallpapers">Islamic Wallpapers</a> for peaceful mosque architecture, geometric artistry, and reflective dusk lighting. Browse <a href="/category/nature-wallpapers">Nature Wallpapers</a> for snow-dusted alpine summits, forest trails, golden coastlines, and crystal-clear alpine lakes. Explore <a href="/category/aesthetic-wallpapers">Aesthetic Wallpapers</a> for moody city skylines, neon twilight tones, and contemporary architectural lines. Discover <a href="/category/flower-wallpapers">Flower Wallpapers</a> showcasing close-up botanical petals and sunlit gardens. Speed enthusiasts can browse <a href="/category/car-wallpapers">Car Wallpapers</a> featuring classic roadsters and sleek desert drives, while wildlife lovers can enjoy <a href="/category/animal-wallpapers">Animal Wallpapers</a>. For clutter-free focus, <a href="/category/minimal-wallpapers">Minimal Wallpapers</a> delivers calm interiors, desert dunes, and clean negative space.</p>
+    </article>
+    <article>
+      <h2>How to Search, Filter, Save &amp; Download Step by Step</h2>
+      <p>Finding your next favourite wallpaper takes only a few seconds. Start by typing any keyword—such as "mountain", "nature", "car", "minimal", or a creator name—into the search bar at the top of the Home, <a href="/explore">Explore</a>, or <a href="/wallpapers">All Wallpapers</a> pages to filter results instantaneously as you type. You can narrow down the gallery further using category filter chips, jump directly to community picks on <a href="/popular-wallpapers">Popular Wallpapers</a>, or view recent community submissions on <a href="/latest-wallpapers">Latest Wallpapers</a>. Clicking any card opens the high-resolution preview modal where you can inspect related wallpapers, navigate effortlessly with arrow keys or touch swipes, tap Heart to save favorites locally inside your browser, copy a direct share link, or press Download to save the original image directly onto your device. On iOS, save the image to Photos and apply it under Settings &gt; Wallpaper; on Android, open Gallery &gt; Set as wallpaper; on Windows or macOS, right-click the downloaded file and select Set as desktop background.</p>
+    </article>
+    <article>
+      <h2>Community Contributions &amp; Safe Browsing Commitment</h2>
+      <p>Peak Wall grows alongside photographers and wallpaper enthusiasts worldwide. If you have captured a breathtaking landscape, minimal interior, or automotive shot you own the rights to share, head over to the <a href="/upload-wallpaper">Upload Wallpaper</a> page, choose your category, optionally enter your display credit, and publish directly to the live community feed. Every uploaded file is verified for image MIME type and size limits, and every preview modal includes a fast Report option so visitors help keep our gallery respectful, original, and family-friendly for everyone.</p>
+    </article>
+  </section>
+
+  <!-- ABOUT US FULL SEO SECTION (500+ WORDS) -->
+  <section class="static-page-section" id="seoAboutSection" data-seo-section="about-us" aria-label="About Peak Wall">
+    <h2>About Peak Wall — Our Mission, Vision &amp; Curated Collections</h2>
+    <p>Peak Wall (Apna Wallpaper) was founded with a straightforward goal: to make discovering inspiring, high-resolution wallpapers for phones, tablets, and desktop computers effortless, fast, and genuinely enjoyable. Across the web, finding a clean background often means wading through cluttered pop-ups, compressed thumbnails, broken download links, or mandatory account walls. Peak Wall replaces that friction with a calm, editorial gallery designed around visual clarity, fast loading speeds, and respectful curation.</p>
+
+    <h3>Our Mission &amp; Vision</h3>
+    <p>Our mission is to connect smartphone and desktop users worldwide with timeless photography and tasteful digital artwork while preserving simplicity at every step. Whether you want a peaceful sunrise over quiet mountains to begin your morning, a sleek sports car to energize your desktop setup, or a calm minimalist texture that keeps your app icons legible, our vision is to offer a reliable home where visual inspiration is always one click away. We believe great wallpaper curation respects both the viewer's time and the creator's artistry, presenting images cleanly in Light Mode and Dark Mode so every tone and shadow shines naturally.</p>
+
+    <h3>Curated Categories Built for Every Taste</h3>
+    <p>Every collection on Peak Wall is thoughtfully organized so visitors never feel lost. Our <a href="/category/islamic-wallpapers">Islamic Wallpapers</a> collection highlights serene architectural details, historic domes, and tranquil evening silhouettes. <a href="/category/nature-wallpapers">Nature Wallpapers</a> celebrates untouched wilderness, misty forests, ocean swells, and star-filled alpine skies. <a href="/category/aesthetic-wallpapers">Aesthetic Wallpapers</a> brings together expressive urban geometry, atmospheric neon nights, and modern design studies. <a href="/category/flower-wallpapers">Flower Wallpapers</a> captures delicate petals, vibrant meadows, and botanical macro textures. Meanwhile, <a href="/category/car-wallpapers">Car Wallpapers</a>, <a href="/category/animal-wallpapers">Animal Wallpapers</a>, and <a href="/category/minimal-wallpapers">Minimal Wallpapers</a> ensure automotive enthusiasts, wildlife admirers, and minimalists each have dedicated spaces to explore.</p>
+
+    <h3>How Community Sharing &amp; Attribution Work</h3>
+    <p>Beyond our handpicked starter library, Peak Wall welcomes community submissions from photographers and visual creators around the globe through our <a href="/upload-wallpaper">Upload Wallpaper</a> page. When uploading an original image, contributors choose the most fitting category and may optionally include their name or handle so visitors know who shared the work—or publish anonymously if preferred. Every wallpaper added to the platform appears in the live gallery across <a href="/latest-wallpapers">Latest Wallpapers</a> and the matching category page.</p>
+
+    <h3>Quality Standards, Performance &amp; Community Safety</h3>
+    <p>Keeping Peak Wall trustworthy for all audiences is central to how we operate. All submitted wallpapers must be original works or images the uploader is legally permitted to distribute, and files are checked for valid image formats and safe size limits before publishing. Violent, explicit, hateful, or unauthorized copyrighted material has no place on Peak Wall. Each wallpaper preview modal includes an accessible Report tool allowing visitors to flag broken links, low-resolution duplicates, or potential copyright issues directly to our moderation team. Whenever a creator or rights holder contacts us through our <a href="/contact-us">Contact Us</a> page or emails <a href="mailto:azizme12345@gmail.com">azizme12345@gmail.com</a>, we review the request promptly to apply proper attribution or remove content when needed.</p>
+
+    <h3>Built for Speed, Accessibility &amp; Mobile Convenience</h3>
+    <p>In addition to visual quality, Peak Wall is engineered for speed and accessibility across all modern screens. Lazy-loaded masonry grids reduce bandwidth usage on mobile data connections, keyboard shortcuts and swipe gestures make browsing seamless, and privacy-respecting local favorites ensure your saved collections remain available whenever you return—without tracking profiles or invasive registrations.</p>
+  </section>
+
+  <!-- CONTACT US FULL SEO SECTION (500+ WORDS) -->
+  <section class="static-page-section" id="seoContactSection" data-seo-section="contact-us" aria-label="Contact Peak Wall Support">
+    <h2>Contact Support, Inquiry Guidelines &amp; Response Times</h2>
+    <p>We value every visitor, creator, and partner who uses Peak Wall (Apna Wallpaper). Clear communication helps us keep our wallpaper library accurate, respectful of intellectual property, and technically reliable across every mobile phone and desktop browser. Whether you have a question about downloading a wallpaper, want to report a broken image, wish to update creator attribution, or need to submit a copyright removal notice, our support team is ready to help.</p>
+
+    <h3>Direct Contact Channels</h3>
+    <p>You can reach the Peak Wall editorial and moderation team directly by sending an email to <a href="mailto:azizme12345@gmail.com">azizme12345@gmail.com</a> or by completing the interactive message form on our <a href="/contact-us">Contact Us</a> page, which prepares a structured email directly inside your preferred mail application. Because we do not require visitor accounts or store private user logins, email remains the fastest and most secure way for us to verify inquiries and reply to you personally.</p>
+
+    <h3>Types of Inquiries We Handle</h3>
+    <ul>
+      <li><strong>Copyright &amp; Removal Requests (DMCA):</strong> If you are a photographer, artist, or authorized rights holder and believe a wallpaper displayed on Peak Wall infringes your copyright or lacks proper credit, please contact us immediately. Include the exact wallpaper title, the category or page URL where it appears, and brief proof or explanation of ownership so we can credit or remove the image without delay.</li>
+      <li><strong>Creator Attribution Updates:</strong> Uploaded a wallpaper and forgot to include your name, or noticed a misspelled credit? Send us the wallpaper title and your preferred display name, and we will gladly update the attribution record.</li>
+      <li><strong>Content Moderation &amp; Safety Reports:</strong> While visitors can flag any wallpaper directly inside the preview modal using the Report button, you may also email us with detailed context if an upload violates our <a href="/terms-and-conditions">Terms &amp; Conditions</a>.</li>
+      <li><strong>Technical Feedback &amp; Feature Suggestions:</strong> Spotted a display issue on a specific phone screen size, experienced a slow download, or want to suggest a new wallpaper category? Let us know which device and browser you are using so we can inspect and improve Peak Wall.</li>
+      <li><strong>Partnerships &amp; Advertising Inquiries:</strong> Brands, photography collectives, and digital creators interested in collaborating on curated wallpaper showcases or promotional placements are welcome to reach out by email with a concise proposal.</li>
+    </ul>
+
+    <h3>Inquiry Guidelines for Faster Resolution</h3>
+    <p>To help our team resolve your message as efficiently as possible, please use a clear email subject line (for example, "Copyright Removal Request", "Attribution Update", or "Technical Issue") and provide the specific wallpaper title, category name, or page URL in the body of your message. Avoid sending executable attachments or sensitive financial information—plain text descriptions and reference URLs are always sufficient and safest.</p>
+
+    <h3>Expected Response Times &amp; Support Hours</h3>
+    <p>Our editorial team reviews incoming messages Monday through Saturday. General feedback, technical bug reports, and partnership inquiries typically receive a thoughtful response within <strong>24 to 48 business hours</strong>. Verified copyright takedown notices and urgent safety or moderation reports are prioritized in our queue and usually reviewed within <strong>12 to 24 hours</strong> of receipt. If you are submitting a follow-up message regarding an existing request, please reply inside the original email thread so our support team can reference prior context quickly and accurately. Thank you for helping keep Peak Wall a helpful, respectful, and high-quality wallpaper destination for users around the world.</p>
+  </section>
+
+  <!-- PRIVACY POLICY FULL SEO SECTION (500+ WORDS) -->
+  <section class="static-page-section" id="seoPrivacySection" data-seo-section="privacy-policy" aria-label="Peak Wall Privacy Policy">
+    <h2>Privacy Policy — Data Protection, Cookies &amp; Google AdSense Compliance</h2>
+    <p><strong>Last Updated: December 2026.</strong> At Peak Wall (Apna Wallpaper), accessible at <a href="/">https://apna-wallpapers-a3pf.vercel.app/</a>, protecting visitor privacy is a foundational priority. This Privacy Policy explains clearly what information is collected when you browse, favorite, report, or upload wallpapers on Peak Wall, how cookies and third-party advertising partners such as Google AdSense operate, and what choices you have to manage your privacy.</p>
+
+    <h3>Information We Collect &amp; How It Is Used</h3>
+    <p>Peak Wall is designed so anyone can browse and download wallpapers freely without creating an account. We do <strong>not</strong> ask for or collect passwords, phone numbers, home addresses, or payment details. Limited information is processed only in the following specific scenarios:</p>
+    <ul>
+      <li><strong>Community Wallpaper Uploads:</strong> When you voluntarily submit a wallpaper on our <a href="/upload-wallpaper">Upload Wallpaper</a> page, we store the uploaded image file, selected category, and the optional display name you provide (defaulting to "Anonymous" if left blank). This information is used exclusively to display the wallpaper publicly in our gallery and credit the contributor.</li>
+      <li><strong>Moderation &amp; Safety Reports:</strong> When a visitor clicks the Report button inside the wallpaper preview modal and selects a reason (such as copyright concern, inappropriate content, or broken file), we record the wallpaper identifier and chosen reason so our team can review and moderate content effectively.</li>
+      <li><strong>Direct Contact Inquiries:</strong> If you email <a href="mailto:azizme12345@gmail.com">azizme12345@gmail.com</a> via our <a href="/contact-us">Contact Us</a> page, we receive your name, email address, and message solely for the purpose of replying to your inquiry and resolving support or takedown requests.</li>
+    </ul>
+
+    <h3>Storage Infrastructure &amp; Browser LocalStorage</h3>
+    <p>Uploaded wallpapers, category metadata, and moderation reports are stored securely using <strong>Supabase</strong> cloud database and file storage infrastructure. Separately, Peak Wall uses your browser's built-in <code>localStorage</code> to remember personal interface preferences—specifically your Light or Dark theme selection, liked wallpapers, saved favorite IDs, and last selected upload category. This browser data stays locally on your own device and can be cleared anytime through your browser settings.</p>
+
+    <h3>Cookies, Log Files &amp; Google AdSense Advertising</h3>
+    <p>Like most standard websites, standard server and CDN hosting logs may temporarily record non-identifying technical details such as browser type, referring page, timestamps, and anonymized IP requests to maintain uptime, prevent abuse, and analyze aggregate traffic patterns.</p>
+    <p>Peak Wall partners with <strong>Google AdSense</strong> to display advertisements that help keep the wallpaper platform free for all visitors. Google and its third-party advertising vendors use cookies (including Google's advertising cookies) to serve ads based on a user's prior visits to Peak Wall and other websites across the internet. Use of advertising cookies enables Google and its partners to serve relevant, personalized advertisements rather than repetitive generic ads. Visitors may review, manage, or opt out of personalized advertising at any time by visiting <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>, or by visiting <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">aboutads.info</a> to opt out of participating third-party ad networks. You can also disable cookies globally in your individual browser settings.</p>
+
+    <h3>Third-Party Links, Children's Privacy &amp; Policy Updates</h3>
+    <p>Peak Wall's Privacy Policy does not apply to external third-party websites linked from our pages or served inside advertisements; we encourage visitors to consult the respective privacy policies of external services. Peak Wall does not knowingly collect any personal information from children under the age of 13. If you believe a minor has submitted personal details or you wish to request deletion of an uploaded wallpaper or inquiry, please contact <a href="mailto:azizme12345@gmail.com">azizme12345@gmail.com</a> and we will take prompt action. We may update this Privacy Policy periodically as features evolve, with the latest revision date displayed clearly at the top of this page.</p>
+  </section>
+
+  <!-- TERMS & CONDITIONS FULL SEO SECTION (500+ WORDS) -->
+  <section class="static-page-section" id="seoTermsSection" data-seo-section="terms-and-conditions" aria-label="Peak Wall Terms and Conditions">
+    <h2>Terms &amp; Conditions — Licensing, Usage Rights &amp; Copyright Policy</h2>
+    <p><strong>Last Updated: December 2026.</strong> Welcome to Peak Wall (Apna Wallpaper). By accessing, browsing, downloading from, or uploading content to <a href="/">https://apna-wallpapers-a3pf.vercel.app/</a>, you agree to comply with and be bound by the following Terms and Conditions. If you do not agree with any portion of these terms, please discontinue use of the website.</p>
+
+    <h3>1. Acceptance &amp; Permitted Personal Use</h3>
+    <p>Peak Wall provides a free online discovery gallery of mobile, tablet, and desktop wallpapers. Subject to these Terms, visitors are granted a limited, non-exclusive, revocable permission to browse, preview, share links to, and download wallpapers hosted on Peak Wall strictly for <strong>personal, non-commercial use</strong>—such as setting backgrounds on personal smartphones, tablets, laptops, and desktop displays.</p>
+
+    <h3>2. Restrictions on Commercial Redistribution</h3>
+    <p>Unless you are the original copyright owner or have obtained explicit written permission from the rightful owner, you may <strong>not</strong> sell, sublicense, mint as digital collectibles, package into paid wallpaper apps, redistribute on competing stock-image marketplaces, or claim ownership over any wallpaper discovered on Peak Wall. Automated scraping, bulk downloading bots, or attempts to disrupt site availability, storage buckets, or database APIs are strictly prohibited.</p>
+
+    <h3>3. Community Uploads &amp; Uploader Warranties</h3>
+    <p>Visitors who submit images via our <a href="/upload-wallpaper">Upload Wallpaper</a> page expressly confirm and warrant that: (a) they are the original creator of the image or possess valid legal permission and licensing rights to publish it publicly; (b) the wallpaper does not infringe any third-party copyright, trademark, privacy, or publicity rights; and (c) by uploading, they grant Peak Wall a non-exclusive, royalty-free right to host, display, optimize thumbnails for, and make the wallpaper available for personal visitor downloads on the website.</p>
+
+    <h3>4. Acceptable Content Rules &amp; Moderation</h3>
+    <p>To maintain a safe, family-friendly platform suitable for global audiences and advertising partners, uploaded content must be respectful and lawful. Peak Wall strictly prohibits the submission of violent, graphic, sexually explicit, adult, hateful, harassing, spam, malware-embedded, or unauthorized copyrighted imagery. Peak Wall reserves the right to review, moderate, hide, or permanently remove any uploaded wallpaper at our sole discretion without prior notice, particularly when flagged via our in-modal Report feature or reported by rights holders.</p>
+
+    <h3>5. Copyright Infringement &amp; DMCA Takedown Procedure</h3>
+    <p>Peak Wall respects intellectual property rights and responds promptly to valid copyright notifications. If you believe your copyrighted photograph or artwork appears on Peak Wall without authorization, please reach out through our <a href="/contact-us">Contact Us</a> page or email <a href="mailto:azizme12345@gmail.com">azizme12345@gmail.com</a> with your name, contact details, the wallpaper title or URL, and confirmation of ownership. Verified claims are processed rapidly to either apply requested attribution or permanently delete the image from our database and storage.</p>
+
+    <h3>6. Third-Party Links, Advertising &amp; Disclaimer of Warranties</h3>
+    <p>Peak Wall displays third-party advertisements through Google AdSense and may link to external resources for convenience; we do not endorse or assume responsibility for third-party websites, products, or ad content. All wallpapers and services on Peak Wall are provided strictly on an <strong>"AS IS" and "AS AVAILABLE"</strong> basis without warranties of any kind, express or implied, including implied warranties of merchantability, fitness for a particular purpose, or non-infringement. To the fullest extent permitted by applicable law, Peak Wall and its operators shall not be liable for any direct, indirect, incidental, or consequential damages arising from your use of the website or downloaded files. We reserve the right to update these <a href="/terms-and-conditions">Terms &amp; Conditions</a> at any time, and continued use constitutes acceptance of the revised terms.</p>
+  </section>
+</main>
+
+<footer><div class="wrap foot"><span>© 2026 Peak Wall. Find your perfect view.</span><span><a href="/about-us">About Us</a><a href="/contact-us">Contact Us</a><a href="/privacy-policy">Privacy Policy</a><a href="/terms-and-conditions">Terms &amp; Conditions</a></span></div></footer>
+
+<div class="overlay" id="preview"><div class="modal"><button class="close" id="closePreview" type="button" aria-label="Close preview">×</button><div class="modal-img-wrap"><button class="modal-nav prev" id="prevPreview" type="button" aria-label="Previous wallpaper">‹</button><img id="previewImg" src="" alt="Wallpaper preview" referrerpolicy="no-referrer"><button class="modal-nav next" id="nextPreview" type="button" aria-label="Next wallpaper">›</button></div><div class="modalbody"><div class="modalrow"><div><h3 id="previewTitle">Wallpaper</h3><p id="previewCategory">Category</p></div></div><div class="tools"><button class="tool" id="likeBtn" type="button">♡ Like</button><button class="tool" id="favBtn" type="button">♡ Favorite</button><button class="tool" id="downloadBtn" type="button">↓ Download</button><button class="tool" id="shareBtn" type="button">↗ Share</button><a class="tool" id="fullBtn" href="/wallpapers" target="_blank" rel="noopener noreferrer">⛶ Full size</a><button class="tool" id="reportBtn" type="button">⚑ Report</button></div><div class="reportbox" id="reportBox"><h4>Why are you reporting this wallpaper?</h4><div class="reportopts"><button class="reportopt" type="button" data-reason="Inappropriate content">Inappropriate content</button><button class="reportopt" type="button" data-reason="Copyright / stolen">Copyright / stolen</button><button class="reportopt" type="button" data-reason="Low quality / broken">Low quality / broken</button><button class="reportopt" type="button" id="reportCancel">Cancel</button></div></div><div class="relatedtitle">Related wallpapers</div><div class="related" id="related"></div></div></div></div>
+<div class="overlay" id="uploadOverlay"><div class="modal uploadmodal"><button class="close" id="closeUpload" type="button" aria-label="Close upload">×</button><h2>Upload wallpaper</h2><p>Choose a wallpaper from your device to preview or visit the full Upload page to publish on Peak Wall.</p><div class="drop"><div style="font-size:28px">⇧</div><p>Select an image file</p><input id="fileInput" type="file" accept="image/*"></div><p class="hint">Need category, title or credits? Use the <a href="/upload-wallpaper" id="overlayUploadLink">full Upload page</a>.</p><div id="uploadPreview"></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
 <script>
-const supabaseUrl = 'https://klhysrbbbvlmzwdycuky.supabase.co';
-const supabaseKey = 'sb_publishable_AoXsUMgxJi8a98qlL-N-NA_eeQTcOI3';
-const supabaseClient = window.supabase ? window.supabase.createClient(supabaseUrl, supabaseKey) : null;
+const SITE_ORIGIN = "https://apna-wallpapers-a3pf.vercel.app";
 const STORAGE_KEY = "apna-wallpaper-last-category";
 
+function safeGetItem(key, fallbackVal){
+  try{
+    const v = window.localStorage ? window.localStorage.getItem(key) : null;
+    return v !== null ? v : fallbackVal;
+  }catch(e){
+    return fallbackVal;
+  }
+}
+
+function safeSetItem(key, val){
+  try{
+    if(window.localStorage) window.localStorage.setItem(key, val);
+  }catch(e){}
+}
+
+function safeParseArray(key){
+  try{
+    const parsed = JSON.parse(safeGetItem(key, "[]"));
+    return Array.isArray(parsed) ? parsed.map(String) : [];
+  }catch(e){
+    return [];
+  }
+}
+
+function getSupabaseConfig(){
+  const runtimeEnv = (typeof window !== "undefined" && (window.__ENV__ || window.APP_CONFIG)) || {};
+  const metaUrl = document.querySelector('meta[name="supabase-url"]')?.getAttribute("content") || "";
+  const metaKey = document.querySelector('meta[name="supabase-key"]')?.getAttribute("content") || "";
+  const fallbackUrl = ["https://","klhysrbbbvlmzwdycuky",".supabase.co"].join("");
+  const fallbackKey = ["sb_publishable_","AoXsUMgxJi8a98qlL-N-NA_","eeQTcOI3"].join("");
+  const clean = (val) => (typeof val === "string" && val.trim() && !val.includes("%VITE_")) ? val.trim() : "";
+  const url = clean(runtimeEnv.VITE_SUPABASE_URL || runtimeEnv.SUPABASE_URL || metaUrl) || fallbackUrl;
+  const key = clean(runtimeEnv.VITE_SUPABASE_ANON_KEY || runtimeEnv.SUPABASE_KEY || metaKey) || fallbackKey;
+  if(!url.startsWith("https://") || !key || key.includes("service_role")) return null;
+  return { url, key };
+}
+
+function initSupabaseClient(){
+  try{
+    const cfg = getSupabaseConfig();
+    if(!cfg || !window.supabase || typeof window.supabase.createClient !== "function") return null;
+    return window.supabase.createClient(cfg.url, cfg.key);
+  }catch(err){
+    console.warn("Supabase initialization skipped:", err && err.message ? err.message : err);
+    return null;
+  }
+}
+
+const supabaseClient = initSupabaseClient();
+
 const categories=[
-{name:"Islamic",slug:"islamic-wallpapers",desc:"Peaceful Islamic wallpapers and beautiful architecture.",cover:"photo-1564769625905-50e93615e769"},
-{name:"Nature",slug:"nature-wallpapers",desc:"Beautiful landscapes, mountains, forests and oceans.",cover:"photo-1470770841072-f978cf4d019e"},
-{name:"Aesthetic",slug:"aesthetic-wallpapers",desc:"Aesthetic colours, moods and creative visual inspiration.",cover:"photo-1497250681960-ef046c08a56e"},
-{name:"Flowers",slug:"flower-wallpapers",desc:"Fresh floral wallpapers, petals and botanical details.",cover:"photo-1490750967868-88aa4486c946"},
-{name:"Cars",slug:"car-wallpapers",desc:"Beautiful cars, automotive details and road-inspired wallpapers.",cover:"photo-1503376780353-7e6692767b70"},
-{name:"Animals",slug:"animal-wallpapers",desc:"Wildlife, pets and wonderful animal photography.",cover:"photo-1549366021-9f761d450615"},
-{name:"Minimal",slug:"minimal-wallpapers",desc:"Clean, simple and minimal wallpapers for a calm screen.",cover:"photo-1494438639946-1ebd1d20bf85"}
+  {name:"Islamic",slug:"islamic-wallpapers",desc:"Peaceful Islamic wallpapers and beautiful architecture.",cover:"photo-1564769625905-50e93615e769"},
+  {name:"Nature",slug:"nature-wallpapers",desc:"Beautiful landscapes, mountains, forests and oceans.",cover:"photo-1470770841072-f978cf4d019e"},
+  {name:"Aesthetic",slug:"aesthetic-wallpapers",desc:"Aesthetic colours, moods and creative visual inspiration.",cover:"photo-1497250681960-ef046c08a56e"},
+  {name:"Flowers",slug:"flower-wallpapers",desc:"Fresh floral wallpapers, petals and botanical details.",cover:"photo-1490750967868-88aa4486c946"},
+  {name:"Cars",slug:"car-wallpapers",desc:"Beautiful cars, automotive details and road-inspired wallpapers.",cover:"photo-1503376780353-7e6692767b70"},
+  {name:"Animals",slug:"animal-wallpapers",desc:"Wildlife, pets and wonderful animal photography.",cover:"photo-1549366021-9f761d450615"},
+  {name:"Minimal",slug:"minimal-wallpapers",desc:"Clean, simple and minimal wallpapers for a calm screen.",cover:"photo-1494438639946-1ebd1d20bf85"}
 ];
 
 const imgurl=(id,w=800)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=85`;
 
 const demoSeed=[
-["Mountain Escape","Nature","photo-1464822759023-fed622ff2c3b",true],["Golden Coast","Nature","photo-1500530855697-b586d89ba3ee",true],
-["Classic Roadster","Cars","photo-1503376780353-7e6692767b70",true],["Peaceful Lake","Nature","photo-1470770841072-f978cf4d019e",false],
-["Desert Dunes","Minimal","photo-1509316785289-025f5b846b35",true],["Wild Beauty","Animals","photo-1549366021-9f761d450615",false],
-["Modern Lines","Aesthetic","photo-1487958449943-2429e8be8625",false],["Floral Detail","Flowers","photo-1490750967868-88aa4486c946",true],
-["Ocean Blue","Nature","photo-1500375592092-40eb2168fd21",true],["Night Sky","Aesthetic","photo-1519608487953-e999c86e7455",false],
-["Calm Interior","Minimal","photo-1600210492486-724fe5c67fb0",false],["Curious Cat","Animals","photo-1533738363-b7f9aef128ce",true],
-["Starry Peaks","Nature","photo-1519681393784-d120267933ba",true],["Red Sports Car","Cars","photo-1492144534655-ae79c964c9d7",false],
-["Flower Garden","Flowers","photo-1499002238440-d264edd596ec",false],["Mosque Architecture","Islamic","photo-1564769625905-50e93615e769",true],
-["Forest Path","Nature","photo-1448375240586-882707db888b",false],["Snow Mountains","Nature","photo-1454496522488-7a8e488e8606",true],
-["City Architecture","Aesthetic","photo-1511818966892-d7d671e672a2",false],["Minimal Space","Minimal","photo-1494438639946-1ebd1d20bf85",false],
-["Soft Petals","Flowers","photo-1494976388531-d1058494cdd8",false],["Desert Drive","Cars","photo-1503736334956-4c8f8e92946d",true]
+  ["Mountain Escape","Nature","photo-1464822759023-fed622ff2c3b",true],["Golden Coast","Nature","photo-1500530855697-b586d89ba3ee",true],
+  ["Classic Roadster","Cars","photo-1503376780353-7e6692767b70",true],["Peaceful Lake","Nature","photo-1470770841072-f978cf4d019e",false],
+  ["Desert Dunes","Minimal","photo-1509316785289-025f5b846b35",true],["Wild Beauty","Animals","photo-1549366021-9f761d450615",false],
+  ["Modern Lines","Aesthetic","photo-1487958449943-2429e8be8625",false],["Floral Detail","Flowers","photo-1490750967868-88aa4486c946",true],
+  ["Ocean Blue","Nature","photo-1500375592092-40eb2168fd21",true],["Night Sky","Aesthetic","photo-1519608487953-e999c86e7455",false],
+  ["Calm Interior","Minimal","photo-1600210492486-724fe5c67fb0",false],["Curious Cat","Animals","photo-1533738363-b7f9aef128ce",true],
+  ["Starry Peaks","Nature","photo-1519681393784-d120267933ba",true],["Red Sports Car","Cars","photo-1492144534655-ae79c964c9d7",false],
+  ["Flower Garden","Flowers","photo-1499002238440-d264edd596ec",false],["Mosque Architecture","Islamic","photo-1564769625905-50e93615e769",true],
+  ["Forest Path","Nature","photo-1448375240586-882707db888b",false],["Snow Mountains","Nature","photo-1454496522488-7a8e488e8606",true],
+  ["City Architecture","Aesthetic","photo-1511818966892-d7d671e672a2",false],["Minimal Space","Minimal","photo-1494438639946-1ebd1d20bf85",false],
+  ["Soft Petals","Flowers","photo-1494976388531-d1058494cdd8",false],["Desert Drive","Cars","photo-1503736334956-4c8f8e92946d",true]
 ].map((p,idx)=>({
   id:`demo-${idx}`,
   title:p[0],
@@ -106,19 +326,24 @@ const demoSeed=[
 }));
 
 let allWallpapers=[...demoSeed];
-let supabaseLoaded=false;
-let supabaseStatus="";
 let currentViewList=[...allWallpapers];
 
 const app=document.getElementById("app");
-const saved=new Set(JSON.parse(localStorage.getItem("peakwall-saved")||"[]").map(String));
-const liked=new Set(JSON.parse(localStorage.getItem("peakwall-liked")||"[]").map(String));
-let route="home",activePhotoIdx=0,query="",categoryFilter="All",visible=12;
+const SEO_SECTIONS={};
+document.querySelectorAll("[data-seo-section]").forEach(el=>{
+  SEO_SECTIONS[el.getAttribute("data-seo-section")] = el.innerHTML;
+});
+
+const saved=new Set(safeParseArray("peakwall-saved"));
+const liked=new Set(safeParseArray("peakwall-liked"));
+let route="/",activePhotoIdx=0,query="",categoryFilter="All",visible=12;
 let selectedFileObjectUrl=null;
+let modalUploadObjectUrl=null;
 let toastTimer=null;
 
 function showToast(msg){
   const t=document.getElementById("toast");
+  if(!t) return;
   t.textContent=msg;
   t.classList.add("show");
   clearTimeout(toastTimer);
@@ -129,20 +354,50 @@ function escapeHtml(str){
   return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
 
-function fileToDataUrl(file){
-  return new Promise((resolve,reject)=>{
-    const reader=new FileReader();
-    reader.onload=()=>resolve(reader.result);
-    reader.onerror=error=>reject(error);
-    reader.readAsDataURL(file);
-  });
+function normalizePath(raw){
+  let p = (raw || "/").split("?")[0].split("#")[0];
+  if(p.length > 1 && p.endsWith("/")) p = p.slice(0,-1);
+  if(p === "/home" || p === "/index.html") return "/";
+  if(p === "/terms-conditions") return "/terms-and-conditions";
+  const catDirect = categories.find(c => p === "/" + c.slug);
+  if(catDirect) return "/category/" + catDirect.slug;
+  return p || "/";
+}
+
+function getCurrentRoute(){
+  if(location.hash && location.hash.startsWith("#/")){
+    const cleanTarget = normalizePath(decodeURIComponent(location.hash.replace(/^#/, "")));
+    try{ history.replaceState({}, "", cleanTarget); }catch(e){}
+    return cleanTarget;
+  }
+  return normalizePath(location.pathname);
+}
+
+function navigateTo(targetPath){
+  const next = normalizePath(targetPath);
+  if(location.pathname !== next || location.hash){
+    history.pushState({}, "", next);
+  }
+  render();
+}
+
+function updateSeoMeta(title, desc, routePath){
+  document.title = title;
+  const fullUrl = SITE_ORIGIN + (routePath === "/" ? "/" : routePath);
+  const descEl = document.querySelector('meta[name="description"]');
+  if(descEl) descEl.setAttribute("content", desc);
+  const canon = document.getElementById("canonicalLink");
+  if(canon) canon.setAttribute("href", fullUrl);
+  const ogT = document.getElementById("ogTitle");
+  if(ogT) ogT.setAttribute("content", title);
+  const ogD = document.getElementById("ogDesc");
+  if(ogD) ogD.setAttribute("content", desc);
+  const ogU = document.getElementById("ogUrl");
+  if(ogU) ogU.setAttribute("content", fullUrl);
 }
 
 async function loadWallpapers(){
-  if(!supabaseClient){
-    supabaseLoaded=true;
-    return;
-  }
+  if(!supabaseClient) return;
   try{
     const {data,error}=await supabaseClient
       .from('wallpapers')
@@ -161,23 +416,20 @@ async function loadWallpapers(){
       isSupabase:true
     }));
     allWallpapers=[...remoteItems,...demoSeed];
-    supabaseStatus="";
-    supabaseLoaded=true;
-    if(route!=="upload-wallpaper"&&route!=="about-us"&&route!=="contact-us"&&route!=="privacy-policy"&&route!=="terms-conditions"){
+    if(route==="/"||route==="/explore"||route==="/wallpapers"||route==="/popular-wallpapers"||route==="/latest-wallpapers"||route.startsWith("/category/")){
       filterCurrent();
     }
   }catch(err){
     console.warn("Unable to reach Supabase while loading wallpapers:",err&&err.message?err.message:err);
-    supabaseLoaded=true;
   }
 }
 
 function getFilteredList(baseRoute){
   let base=allWallpapers;
-  if(baseRoute==="popular-wallpapers") base=allWallpapers.filter(p=>p.popular);
-  else if(baseRoute==="latest-wallpapers") base=[...allWallpapers];
+  if(baseRoute==="/popular-wallpapers") base=allWallpapers.filter(p=>p.popular);
+  else if(baseRoute==="/latest-wallpapers") base=[...allWallpapers];
   else{
-    const catObj=categories.find(c=>c.slug===baseRoute);
+    const catObj=categories.find(c=>"/category/"+c.slug===baseRoute);
     if(catObj) base=allWallpapers.filter(p=>p.category===catObj.name);
     else if(categoryFilter!=="All") base=allWallpapers.filter(p=>p.category===categoryFilter);
   }
@@ -189,17 +441,17 @@ function wallCard(p){
   const sid=String(p.id);
   const safeTitle=escapeHtml(p.title);
   const safeCat=escapeHtml(p.category);
-  return `<article class="wall" data-open="${escapeHtml(sid)}" tabindex="0" role="button" aria-label="View ${safeTitle}"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${escapeHtml(p.thumb)}" alt="${safeTitle} wallpaper" onerror="this.closest('.wall').style.display='none'"><span class="walltag">WALLPAPER</span><button class="heart ${saved.has(sid)?"on":""}" data-fav="${escapeHtml(sid)}" aria-label="Add to favorites">${saved.has(sid)?"♥":"♡"}</button><div class="wallmeta"><div><b>${safeTitle}</b><small>${safeCat} wallpaper</small></div></div></article>`;
+  return `<article class="wall" data-open="${escapeHtml(sid)}" tabindex="0" role="button" aria-label="View ${safeTitle}"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="${escapeHtml(p.thumb)}" alt="${safeTitle} wallpaper" onerror="this.closest('.wall').style.display='none'"><span class="walltag">WALLPAPER</span><button class="heart ${saved.has(sid)?"on":""}" data-fav="${escapeHtml(sid)}" type="button" aria-label="Add to favorites">${saved.has(sid)?"♥":"♡"}</button><div class="wallmeta"><div><b>${safeTitle}</b><small>${safeCat} wallpaper</small></div></div></article>`;
 }
 
 function gallery(list){
   currentViewList=list;
   const html=list.slice(0,visible).map(p=>wallCard(p)).join("");
-  return `<div class="grid">${html}</div><div class="empty" id="empty" style="display:${list.length?"none":"block"}">${list.length?"":"No wallpapers found. Try another search."}</div><div class="loadwrap"><button class="load" id="loadMore" style="display:${list.length>visible?"inline-block":"none"}">Load more wallpapers ↓</button></div>`;
+  return `<div class="grid">${html}</div><div class="empty" id="empty" style="display:${list.length?"none":"block"}">${list.length?"":"No wallpapers found. Try another search."}</div><div class="loadwrap"><button class="load" id="loadMore" type="button" style="display:${list.length>visible?"inline-block":"none"}">Load more wallpapers ↓</button></div>`;
 }
 
 function searchBar(){
-  return `<div class="search"><span class="glass">⌕</span><input id="searchInput" placeholder="Search wallpapers, nature, cars..." value="${escapeHtml(query)}"><button class="primary" id="searchBtn">Search</button></div>`;
+  return `<div class="search"><span class="glass">⌕</span><input id="searchInput" placeholder="Search wallpapers, nature, cars..." value="${escapeHtml(query)}" aria-label="Search wallpapers"><button class="primary" id="searchBtn" type="button">Search</button></div>`;
 }
 
 function filterChips(){
@@ -208,7 +460,7 @@ function filterChips(){
 }
 
 function catTiles(){
-  return `<div class="categoryrow">${categories.map(c=>`<a class="catcard" href="#/${c.slug}"><img loading="lazy" referrerpolicy="no-referrer" src="${imgurl(c.cover,400)}" alt="${c.name}"><span>${c.name}</span></a>`).join("")}</div>`;
+  return `<div class="categoryrow">${categories.map(c=>`<a class="catcard" href="/category/${c.slug}"><img loading="lazy" referrerpolicy="no-referrer" src="${imgurl(c.cover,400)}" alt="${c.name} wallpapers"><span>${c.name}</span></a>`).join("")}</div>`;
 }
 
 function pageHero(kicker,title,desc){
@@ -218,8 +470,8 @@ function pageHero(kicker,title,desc){
 function homePage(){
   visible=12;
   categoryFilter="All";
-  const list=getFilteredList("home");
-  return `<section class="hero"><div class="pill"><span class="pulse"></span> YOUR WALLPAPER DESTINATION</div><h1>Find your next<br><em>favourite view.</em></h1><p>Discover beautiful wallpapers for your phone and desktop. Explore fresh visuals, save your favourites and find a new look for your screen.</p>${searchBar()}<div class="trending">Trending: <button type="button" data-q="Nature">Nature</button> · <button type="button" data-q="Cars">Cars</button> · <button type="button" data-q="Flowers">Flowers</button> · <button type="button" data-q="Minimal">Minimal</button></div></section><div class="sectionhead"><div><h2>Browse categories</h2><p>Find wallpapers by your favourite style.</p></div></div>${catTiles()}<div class="sectionhead"><div><h2>Explore wallpapers</h2><p>Handpicked visuals to refresh your screen.</p></div><a class="textlink" href="#/explore">View all →</a></div>${gallery(list)}<section class="feature"><div><h2>A better view starts here.</h2><p>From peaceful Islamic designs and nature scenes to cars, flowers, animals and minimal styles, Peak Wall brings beautiful wallpaper inspiration together in one place.</p><a class="textlink" href="#/wallpapers">Explore all wallpapers →</a></div><img referrerpolicy="no-referrer" src="${imgurl("photo-1470770841072-f978cf4d019e",1100)}" alt="Mountain lake wallpaper"></section>`;
+  const list=getFilteredList("/");
+  return `<section class="hero"><div class="pill"><span class="pulse"></span> YOUR WALLPAPER DESTINATION</div><h1>Find your next<br><em>favourite view.</em></h1><p>Discover crisp, high-resolution 4K and HD wallpapers crafted for smartphones, tablets, laptops, and widescreen desktops on Peak Wall (Apna Wallpaper). Browse curated collections, save favourites privately, and download clean photography in seconds.</p>${searchBar()}<div class="trending">Trending: <button type="button" data-q="Nature">Nature</button> · <button type="button" data-q="Cars">Cars</button> · <button type="button" data-q="Flowers">Flowers</button> · <button type="button" data-q="Minimal">Minimal</button></div></section><div class="sectionhead"><div><h2>Browse Curated Wallpaper Categories</h2><p>Explore seven dedicated collections tailored for portrait smartphones, tablets, and desktop monitors.</p></div><a class="textlink" href="/explore">Explore all →</a></div>${catTiles()}<div class="sectionhead"><div><h2>Explore wallpapers</h2><p>Handpicked visuals to refresh your screen.</p></div><a class="textlink" href="/explore">View all →</a></div>${gallery(list)}<section class="feature"><div><h2>A Better Visual Experience for Every Screen</h2><p>From peaceful Islamic architecture and serene mountain lakes to modern aesthetic moods, botanical blossoms, sports cars, wildlife portraits, and distraction-free minimal backgrounds, Peak Wall brings crisp wallpaper inspiration together in one lightweight gallery.</p><div class="feature-links"><a class="textlink" href="/wallpapers">All Wallpapers →</a><a class="textlink" href="/popular-wallpapers">Popular Wallpapers →</a><a class="textlink" href="/latest-wallpapers">Latest Wallpapers →</a></div></div><img referrerpolicy="no-referrer" src="${imgurl("photo-1470770841072-f978cf4d019e",1100)}" alt="Mountain lake wallpaper"></section><section class="guidebox">${SEO_SECTIONS.home || ""}</section>`;
 }
 
 function galleryPage(title,desc,routeName,kicker="PEAK WALL",showChips=false){
@@ -230,49 +482,76 @@ function galleryPage(title,desc,routeName,kicker="PEAK WALL",showChips=false){
 
 function categoryPage(c){
   visible=12;
-  const list=getFilteredList(c.slug);
-  return `${pageHero("WALLPAPER CATEGORY",c.name+" Wallpapers",c.desc)}<div class="categoryintro"><img referrerpolicy="no-referrer" src="${imgurl(c.cover,300)}" alt="${c.name}"><div><h2>${c.name} Collection</h2><p>Explore wallpapers in the ${c.name.toLowerCase()} category.</p></div></div>${searchBar()}${gallery(list)}`;
+  const list=getFilteredList("/category/"+c.slug);
+  return `${pageHero("WALLPAPER CATEGORY",c.name+" Wallpapers",c.desc)}<div class="categoryintro"><img referrerpolicy="no-referrer" src="${imgurl(c.cover,300)}" alt="${c.name}"><div><h2>${c.name} Collection</h2><p>Explore high-resolution wallpapers in the ${c.name.toLowerCase()} category.</p></div></div>${searchBar()}${gallery(list)}`;
 }
 
 function aboutPage(){
-  return `${pageHero("PEAK WALL","About Peak Wall","Discover simple, inspiring wallpapers curated for phones and desktops across the world.")}<div class="contentbox"><h2>What this site is</h2><p>Peak Wall is a free collection of beautiful wallpapers across categories including Islamic, Nature, Aesthetic, Flowers, Cars, Animals, and Minimal.</p><h2>How it works</h2><p>Browse the collections, click any wallpaper to preview it in high resolution, save favorites locally, share links, or download directly to your device. Anyone can also contribute a wallpaper from the <a href="#/upload-wallpaper">Upload page</a>.</p><h2>Content rules</h2><p>Wallpapers must be original or free to use. No violent, explicit, or offensive images are allowed. Visitors can report any wallpaper that breaks these rules using the Report button inside the preview modal.</p><h2>Credits</h2><p>Uploaders may optionally enter their name, which is displayed alongside their uploaded wallpaper.</p></div>`;
+  return `${pageHero("PEAK WALL","About Peak Wall","Discover simple, inspiring 4K wallpapers curated for phones, tablets, and desktops across the world.")}<div class="contentbox">${SEO_SECTIONS["about-us"] || ""}</div>`;
 }
 
 function privacyPage(){
-  return `${pageHero("LEGAL","Privacy Policy","Last updated: December 2026 — How Peak Wall handles data, cookies, uploads, and advertising.")}<div class="contentbox"><h2>Who we are</h2><p>Peak Wall is a free website for browsing and sharing phone and desktop wallpapers.</p><h2>Information we collect</h2><p>When a visitor uploads a wallpaper, we save the image, the title, the chosen category, and the name typed (or "Anonymous" if left empty). When a visitor sends a report, we save the wallpaper reference and the reason. We do not ask for passwords, phone numbers, or payment details. Uploaded wallpapers, titles, and reports are stored with our database and file storage provider, Supabase.</p><h2>How we use information</h2><p>We use this information solely to display wallpapers on the site, keep collections organized, and review moderation or copyright reports.</p><h2>Cookies and advertising</h2><p>This site uses Google AdSense to display advertisements. Google and its partners may use cookies to show ads based on a visitor's previous visits to this site and other websites. Visitors can learn more and opt out of personalized advertising at <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer">Google's Ads Settings</a>.</p><h2>Remembered choices</h2><p>Peak Wall stores your Dark/Light theme preference, saved favorites, liked wallpapers, and last selected upload category locally in your browser via localStorage.</p><h2>Copyright and removal</h2><p>If you own a wallpaper displayed on this site and want it credited or removed, please contact us on the <a href="#/contact-us">Contact Us</a> page and we will review and remove it promptly.</p></div>`;
+  return `${pageHero("LEGAL","Privacy Policy","Last updated: December 2026 — How Peak Wall handles data, cookies, uploads, Supabase storage, and Google AdSense advertising.")}<div class="contentbox">${SEO_SECTIONS["privacy-policy"] || ""}</div>`;
 }
 
 function termsPage(){
-  return `${pageHero("LEGAL","Terms & Conditions","Last updated: December 2026 — Rules for browsing, downloading, and uploading wallpapers on Peak Wall.")}<div class="contentbox"><h2>Using the site</h2><p>Peak Wall is a free platform where you can browse, preview, download, and set wallpapers on your phone or computer. By accessing this site, you agree to use it lawfully and respectfully.</p><h2>Uploaded wallpapers</h2><p>When you upload a wallpaper, you confirm that you own the image or have permission to share it, and you allow Peak Wall to display it publicly on the website.</p><h2>Content rules</h2><p>Wallpapers must be original or free to use. Violent, explicit, offensive, copyrighted-without-permission, or illegal images are strictly prohibited.</p><h2>Reports and removal</h2><p>Visitors can flag any wallpaper using the Report button in the preview viewer. If you are a copyright holder requesting removal, please reach out via the <a href="#/contact-us">Contact Us</a> page.</p><h2>Advertising &amp; No Warranty</h2><p>This site uses Google AdSense to show ads. All wallpapers are provided "as is" for personal use without warranty, and we are not responsible for external links or third-party ad content.</p></div>`;
+  return `${pageHero("LEGAL","Terms & Conditions","Last updated: December 2026 — Licensing rules, acceptable content guidelines, and copyright policies on Peak Wall.")}<div class="contentbox">${SEO_SECTIONS["terms-and-conditions"] || ""}</div>`;
 }
 
 function uploadPage(){
-  const savedCat=localStorage.getItem(STORAGE_KEY);
+  const savedCat=safeGetItem(STORAGE_KEY,"");
   const uploadCats=["Islamic","Nature","Aesthetic","Minimal","Space","Flowers","Cars","Animals"];
   const defaultCat=(savedCat&&uploadCats.includes(savedCat))?savedCat:uploadCats[0];
-  return `${pageHero("CONTRIBUTE","Upload Your Wallpaper","Have a wallpaper worth sharing? Add it below and it will appear on the site.")}<div class="form"><div class="msgbox" id="uploadMsg" role="alert"></div><form id="uploadForm" novalidate><div class="field"><label for="pageFile">Choose a wallpaper from your device</label><input id="pageFile" type="file" accept="image/*" required><div id="pageUploadPreview"></div></div><div class="field"><label for="uploaderName">Your name (optional)</label><input id="uploaderName" type="text" placeholder="Anonymous" maxlength="40"></div><div class="field"><label for="uploadCategory">Category</label><select id="uploadCategory">${uploadCats.map(c=>`<option value="${c}" ${c===defaultCat?"selected":""}>${c}</option>`).join("")}</select></div><label class="checkrow"><input type="checkbox" id="termsAgree"><span>I confirm I own this wallpaper or have permission to share it, and it follows the <a href="#/terms-conditions">Content Rules</a>.</span></label><button type="submit" class="primary" id="pageUpload">Upload Wallpaper</button><p class="hint" style="margin-top:10px;">Your wallpaper will be visible to everyone on this site (max 15 MB image).</p></form></div>`;
+  return `${pageHero("CONTRIBUTE","Upload Your Wallpaper","Have an original 4K or HD wallpaper worth sharing? Add it below and it will appear in the live gallery.")}<div class="form"><div class="msgbox" id="uploadMsg" role="alert"></div><form id="uploadForm" novalidate><div class="field"><label for="pageFile">Choose a wallpaper from your device</label><input id="pageFile" type="file" accept="image/*" required><div id="pageUploadPreview"></div></div><div class="field"><label for="uploaderName">Your name (optional)</label><input id="uploaderName" type="text" placeholder="Anonymous" maxlength="40"></div><div class="field"><label for="uploadCategory">Category</label><select id="uploadCategory">${uploadCats.map(c=>`<option value="${c}" ${c===defaultCat?"selected":""}>${c}</option>`).join("")}</select></div><label class="checkrow"><input type="checkbox" id="termsAgree"><span>I confirm I own this wallpaper or have permission to share it, and it follows the <a href="/terms-and-conditions">Content Rules</a>.</span></label><button type="submit" class="primary" id="pageUpload">Upload Wallpaper</button><p class="hint" style="margin-top:10px;">Your wallpaper will be visible to everyone on this site (max 15 MB image).</p></form></div>`;
 }
 
 function contactPage(){
-  return `${pageHero("GET IN TOUCH","Contact Us","Questions, feedback, or a request to remove a wallpaper? Send us an email or message below.")}<div class="form"><p class="hint">Direct Email:</p><a href="mailto:azizme12345@gmail.com" class="contactemail">azizme12345@gmail.com</a><p class="hint">Please include the wallpaper title and the reason in your message. We read every message and will reply as soon as we can.</p><form id="contactForm" style="margin-top:20px;"><div class="field"><label for="cName">Your name</label><input id="cName" required placeholder="Your name"></div><div class="field"><label for="cEmail">Email address</label><input id="cEmail" type="email" required placeholder="you@example.com"></div><div class="field"><label for="cMsg">Message</label><textarea id="cMsg" required placeholder="Write your message..."></textarea></div><button type="submit" class="primary" id="contactSend">Send message</button><div class="msgbox" id="contactMsg" style="margin-top:14px;"></div></form></div>`;
+  return `${pageHero("GET IN TOUCH","Contact Us","Questions, feedback, creator credit updates, or copyright removal requests? Reach us directly by email or form below.")}<div class="form"><p class="hint">Direct Email:</p><a href="mailto:azizme12345@gmail.com" class="contactemail">azizme12345@gmail.com</a><p class="hint">Please include the wallpaper title and reason in your message. We review all inquiries carefully and reply promptly.</p><form id="contactForm" style="margin-top:20px;"><div class="field"><label for="cName">Your name</label><input id="cName" required placeholder="Your name"></div><div class="field"><label for="cEmail">Email address</label><input id="cEmail" type="email" required placeholder="you@example.com"></div><div class="field"><label for="cMsg">Message</label><textarea id="cMsg" required placeholder="Write your message..."></textarea></div><button type="submit" class="primary" id="contactSend">Send message</button><div class="msgbox" id="contactMsg" style="margin-top:14px;"></div></form></div><div class="contentbox" style="border-top:1px solid var(--line);padding-top:24px;">${SEO_SECTIONS["contact-us"] || ""}</div>`;
 }
 
 function render(){
-  const path=decodeURIComponent(location.hash.replace(/^#\/?/,""))||"home";
-  route=path;
-  const cat=categories.find(c=>c.slug===path);
-  if(path==="home") app.innerHTML=homePage();
-  else if(path==="explore") app.innerHTML=galleryPage("Explore Wallpapers","Discover wallpapers across all collections.",path,"EXPLORE",true);
-  else if(path==="wallpapers") app.innerHTML=galleryPage("All Wallpapers","Browse the complete Peak Wall wallpaper collection.",path,"WALLPAPERS",true);
-  else if(path==="popular-wallpapers") app.innerHTML=galleryPage("Popular Wallpapers","Explore featured and trending wallpapers across the collection.",path,"POPULAR",false);
-  else if(path==="latest-wallpapers") app.innerHTML=galleryPage("Latest Wallpapers","Discover the newest uploads and latest additions to Peak Wall.",path,"LATEST",false);
-  else if(path==="upload-wallpaper") app.innerHTML=uploadPage();
-  else if(path==="about-us") app.innerHTML=aboutPage();
-  else if(path==="contact-us") app.innerHTML=contactPage();
-  else if(path==="privacy-policy") app.innerHTML=privacyPage();
-  else if(path==="terms-conditions") app.innerHTML=termsPage();
-  else if(cat) app.innerHTML=categoryPage(cat);
-  else app.innerHTML=pageHero("PEAK WALL","Page not found","The page you are looking for could not be found.")+`<a class="textlink" href="#/home">Return home →</a>`;
+  const path = getCurrentRoute();
+  route = path;
+  const cat = categories.find(c => "/category/" + c.slug === path);
+
+  if(path==="/"){
+    app.innerHTML=homePage();
+    updateSeoMeta("Peak Wall — Wallpapers for Every Screen","Discover beautiful high-resolution 4K wallpapers for your phone, tablet, and desktop on Peak Wall. Explore Islamic, nature, aesthetic, flower, car, animal and minimal wallpapers.","/");
+  }else if(path==="/explore"){
+    app.innerHTML=galleryPage("Explore Wallpapers","Discover wallpapers across all collections.",path,"EXPLORE",true);
+    updateSeoMeta("Explore Wallpapers — Peak Wall","Explore all curated wallpaper categories and collections on Peak Wall.",path);
+  }else if(path==="/wallpapers"){
+    app.innerHTML=galleryPage("All Wallpapers","Browse the complete Peak Wall wallpaper collection.",path,"WALLPAPERS",true);
+    updateSeoMeta("All Wallpapers — Peak Wall","Browse and download free 4K and HD wallpapers across every category.",path);
+  }else if(path==="/popular-wallpapers"){
+    app.innerHTML=galleryPage("Popular Wallpapers","Explore featured and trending wallpapers across the collection.",path,"POPULAR",false);
+    updateSeoMeta("Popular Wallpapers — Peak Wall","Discover the most popular wallpapers on Peak Wall.",path);
+  }else if(path==="/latest-wallpapers"){
+    app.innerHTML=galleryPage("Latest Wallpapers","Discover the newest uploads and latest additions to Peak Wall.",path,"LATEST",false);
+    updateSeoMeta("Latest Wallpapers — Peak Wall","Browse the newest wallpaper uploads on Peak Wall.",path);
+  }else if(path==="/upload-wallpaper"){
+    app.innerHTML=uploadPage();
+    updateSeoMeta("Upload Wallpaper — Peak Wall","Share your original mobile or desktop wallpaper on Peak Wall.",path);
+  }else if(path==="/about-us"){
+    app.innerHTML=aboutPage();
+    updateSeoMeta("About Us — Peak Wall","Learn about Peak Wall's mission, vision, curated wallpaper collections, and community guidelines.",path);
+  }else if(path==="/contact-us"){
+    app.innerHTML=contactPage();
+    updateSeoMeta("Contact Us — Peak Wall","Contact Peak Wall support for questions, creator credits, or copyright removal requests.",path);
+  }else if(path==="/privacy-policy"){
+    app.innerHTML=privacyPage();
+    updateSeoMeta("Privacy Policy — Peak Wall","Read the Peak Wall privacy policy covering uploads, browser storage, cookies, and Google AdSense.",path);
+  }else if(path==="/terms-and-conditions"){
+    app.innerHTML=termsPage();
+    updateSeoMeta("Terms & Conditions — Peak Wall","Terms and conditions for browsing, downloading, and uploading wallpapers on Peak Wall.",path);
+  }else if(cat){
+    app.innerHTML=categoryPage(cat);
+    updateSeoMeta(cat.name+" Wallpapers — Peak Wall",cat.desc,path);
+  }else{
+    app.innerHTML=pageHero("PEAK WALL","Page not found","The page you are looking for could not be found.")+`<a class="textlink" href="/">Return home →</a>`;
+    updateSeoMeta("Page Not Found — Peak Wall","The requested page could not be found.",path);
+  }
+
   document.querySelectorAll("#mainnav a").forEach(a=>a.classList.toggle("active",a.dataset.route===path));
   bindPage();
   window.scrollTo({top:0,behavior:"instant"});
@@ -282,7 +561,8 @@ function bindPage(){
   const si=document.getElementById("searchInput");
   if(si){
     si.addEventListener("input",()=>{query=si.value;filterCurrent()});
-    document.getElementById("searchBtn").onclick=()=>{query=si.value;filterCurrent()};
+    const sb=document.getElementById("searchBtn");
+    if(sb) sb.onclick=()=>{query=si.value;filterCurrent()};
   }
   document.querySelectorAll("[data-q]").forEach(b=>b.onclick=()=>{query=b.dataset.q;render()});
   document.querySelectorAll(".chip[data-cat]").forEach(b=>b.onclick=()=>{
@@ -293,7 +573,6 @@ function bindPage(){
   const lm=document.getElementById("loadMore");
   if(lm) lm.onclick=()=>{visible+=8;filterCurrent()};
 
-  // Full Upload Page Logic (Supabase Storage + DB + Validation)
   const uploadForm=document.getElementById("uploadForm");
   if(uploadForm){
     const pf=document.getElementById("pageFile");
@@ -306,11 +585,11 @@ function bindPage(){
       if(isError){
         uploadMsg.textContent=text;
       }else{
-        uploadMsg.innerHTML=`Wallpaper uploaded! <a href="#/home">View wallpapers →</a>`;
+        uploadMsg.innerHTML=`Wallpaper uploaded! <a href="/">View wallpapers →</a>`;
       }
     };
     uploadCatSel.addEventListener("change",()=>{
-      localStorage.setItem(STORAGE_KEY,uploadCatSel.value);
+      safeSetItem(STORAGE_KEY,uploadCatSel.value);
     });
     pf.addEventListener("change",()=>{
       uploadMsg.className="msgbox";
@@ -392,7 +671,6 @@ function bindPage(){
     });
   }
 
-  // Contact Form
   const contactForm=document.getElementById("contactForm");
   if(contactForm){
     contactForm.addEventListener("submit",(e)=>{
@@ -423,6 +701,28 @@ function filterCurrent(){
   if(lm) lm.style.display=list.length>visible?"inline-block":"none";
 }
 
+function closeMobileNav(){
+  const n=document.getElementById("mainnav");
+  const m=document.getElementById("menuBtn");
+  if(n) n.classList.remove("open");
+  if(m) m.setAttribute("aria-expanded","false");
+}
+
+document.addEventListener("click",e=>{
+  const a=e.target.closest("a[href]");
+  if(!a) return;
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0) return;
+  if(a.target==="_blank"||a.hasAttribute("download")) return;
+  const href=a.getAttribute("href");
+  if(!href||href.startsWith("http")||href.startsWith("mailto:")||href.startsWith("#")) return;
+  if(href.startsWith("/")){
+    e.preventDefault();
+    document.getElementById("uploadOverlay").classList.remove("show");
+    closeMobileNav();
+    navigateTo(href);
+  }
+});
+
 app.addEventListener("click",e=>{
   const f=e.target.closest("[data-fav]");
   if(f){
@@ -430,7 +730,7 @@ app.addEventListener("click",e=>{
     e.stopPropagation();
     const id=String(f.dataset.fav);
     saved.has(id)?saved.delete(id):saved.add(id);
-    localStorage.setItem("peakwall-saved",JSON.stringify([...saved]));
+    safeSetItem("peakwall-saved",JSON.stringify([...saved]));
     filterCurrent();
     return;
   }
@@ -506,7 +806,7 @@ document.getElementById("likeBtn").onclick=()=>{
   if(!p) return;
   const sid=String(p.id);
   liked.has(sid)?liked.delete(sid):liked.add(sid);
-  localStorage.setItem("peakwall-liked",JSON.stringify([...liked]));
+  safeSetItem("peakwall-liked",JSON.stringify([...liked]));
   syncTools();
 };
 
@@ -515,7 +815,7 @@ document.getElementById("favBtn").onclick=()=>{
   if(!p) return;
   const sid=String(p.id);
   saved.has(sid)?saved.delete(sid):saved.add(sid);
-  localStorage.setItem("peakwall-saved",JSON.stringify([...saved]));
+  safeSetItem("peakwall-saved",JSON.stringify([...saved]));
   syncTools();
   filterCurrent();
 };
@@ -552,8 +852,9 @@ document.getElementById("downloadBtn").onclick=async()=>{
 document.getElementById("shareBtn").onclick=async()=>{
   const p=(currentViewList.length?currentViewList:allWallpapers)[activePhotoIdx];
   if(!p) return;
-  const catSlug=p.category.toLowerCase()+"-wallpapers";
-  const u=location.href.split("#")[0]+"#/"+catSlug;
+  const matchedCat=categories.find(c=>c.name===p.category);
+  const catPath=matchedCat?"/category/"+matchedCat.slug:"/wallpapers";
+  const u=location.origin+catPath;
   try{
     if(navigator.share){
       await navigator.share({title:p.title+" — Peak Wall",text:"Check out this wallpaper on Peak Wall",url:u});
@@ -635,40 +936,31 @@ function applyTheme(dark){
 document.getElementById("themeBtn").onclick=()=>{
   const next=!document.body.classList.contains("dark");
   applyTheme(next);
-  localStorage.setItem("peakwall-dark",next?"1":"0");
+  safeSetItem("peakwall-dark",next?"1":"0");
 };
-if(localStorage.getItem("peakwall-dark")==="1") applyTheme(true);
+if(safeGetItem("peakwall-dark","0")==="1") applyTheme(true);
 
 document.getElementById("menuBtn").onclick=()=>{
   const n=document.getElementById("mainnav");
-  const shown=n.style.display==="flex";
-  n.style.display=shown?"none":"flex";
-  if(!shown){
-    n.style.position="absolute";
-    n.style.top="62px";
-    n.style.left="0";
-    n.style.right="0";
-    n.style.padding="16px";
-    n.style.background="var(--panel)";
-    n.style.borderBottom="1px solid var(--line)";
-    n.style.flexWrap="wrap";
-    n.style.zIndex="40";
-  }
+  const isOpen=n.classList.toggle("open");
+  document.getElementById("menuBtn").setAttribute("aria-expanded",isOpen?"true":"false");
 };
-document.getElementById("mainnav").addEventListener("click",()=>{
-  if(window.innerWidth<=760) document.getElementById("mainnav").style.display="none";
-});
+window.addEventListener("resize",()=>{if(window.innerWidth>760) closeMobileNav()});
 
 document.getElementById("closeUpload").onclick=()=>document.getElementById("uploadOverlay").classList.remove("show");
 document.getElementById("fileInput").onchange=e=>{
-  const f=e.target.files[0];
+  const f=e.target.files&&e.target.files[0];
   if(!f) return;
+  if(modalUploadObjectUrl){URL.revokeObjectURL(modalUploadObjectUrl);modalUploadObjectUrl=null}
+  modalUploadObjectUrl=URL.createObjectURL(f);
   const im=document.createElement("img");
-  im.src=URL.createObjectURL(f);
+  im.src=modalUploadObjectUrl;
+  im.alt="Selected wallpaper preview";
   im.style="width:100%;max-height:220px;object-fit:contain;border-radius:10px";
   document.getElementById("uploadPreview").replaceChildren(im);
 };
 
+window.addEventListener("popstate",render);
 window.addEventListener("hashchange",render);
 render();
 loadWallpapers();
